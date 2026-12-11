@@ -89,12 +89,6 @@
   from { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)); }
 }
 
-.m2__address {
-  position: absolute; left: 118px; bottom: 22px;
-  font-style: normal; font-size: 14px; line-height: 21px; color: rgba(255,255,255,.7);
-  opacity: 0; transition: opacity .4s var(--ease);
-}
-.is-open .m2__address { opacity: 1; transition-delay: .45s; }
 
 /* Kleinere Bildschirme: Spalten untereinander */
 @media (max-width: 1100px) {

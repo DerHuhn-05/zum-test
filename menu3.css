@@ -91,6 +91,7 @@
 .panel__plus {
   position: absolute; right: 16px; bottom: 22px; width: 16px; height: 16px;
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+  color: var(--plus, var(--fg, #fff));
   transition: transform .25s var(--ease);
 }
 .panel:hover .panel__plus { transform: rotate(90deg); }
@@ -114,7 +115,8 @@
   .acc { display: none; }
 }
 
-/* Helle Streifen: dunkle Nummer (im geöffneten Zustand liegt sie auf dem Bild → weiß) */
+/* Schriftfarbe je Element (schwarz/weiß) wird in menu3.js aus dem Kontrast zum Verlauf berechnet.
+   Geöffnet liegt die Nummer auf dem Bild → weiß */
 .panel:not(.is-active) .panel__num { color: var(--num, #fff); transition: color .2s .2s; }
 
 /* Ganzer Streifen ist ein Link zur Ausstellungsseite */

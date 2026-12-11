@@ -4,8 +4,12 @@
 /* ---------- Linke Menüspalte ---------- */
 .menu__panel { width: 547px; }
 
-.level { padding: 0 120px 120px 56px; }
-.level--1 { padding-right: 199px; }
+/* Pfeile stehen in allen Ebenen an derselben Stelle (wie in Menü 1) */
+.level { padding: 0 199px 120px 56px; }
+.level--2 .row, .level--3 .row { font-size: 26px; line-height: 36px; }
+.level .row__link { max-width: calc(100% - 32px); }
+.level--3 h2 { font-size: 40px; }
+.level--2 li + li { margin-top: 40px; }
 
 .level--1 ul { margin-top: 62px; }
 .level--1 li + li { margin-top: 26px; }
@@ -103,10 +107,6 @@
   to   { clip-path: inset(0 0 0 0); transform: none; }
 }
 
-.menu__address {
-  position: absolute; left: 57px; bottom: 22px;
-  font-style: normal; font-size: 14px; line-height: 21px; color: rgba(255,255,255,.7);
-}
 
 @media (max-width: 1100px) {
   .acc { display: none; }

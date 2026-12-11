@@ -146,9 +146,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* weich nur beim Öffnen/Schließen des Menüs */
 .hdr-anim .logo__long { transition: max-height .4s var(--ease-slide), opacity .25s; }
 .hdr-anim .logo__city { transition: opacity .25s; }
+/* Beim Scrollen bleibt es unsichtbar (nicht bei is-scrolled einblenden – sonst rutscht es sichtbar nach oben) */
 .is-open .logo__city,
 .is-page .logo__city,
-.is-scrolled .logo__city,
 .header--light .logo__city { opacity: 1; }
 
 .meta {

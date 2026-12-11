@@ -3,99 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZKM Karlsruhe</title>
+<title>Klickdummys – Menü-Varianten</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="chooser.css">
 </head>
 <body>
+<main class="chooser">
+  <header>
+    <p class="kicker">Klickdummys</p>
+    <h1>Menü-Varianten</h1>
+    <p class="intro">Wähle eine Variante, um den jeweiligen Klickdummy zu öffnen.</p>
+  </header>
 
-<!-- Startseite -->
-<div class="hero" aria-label="Startseite">
-  <img class="hero__img" src="img/hero.jpg" alt="Luftaufnahme des ZKM-Gebäudes mit dem gläsernen Kubus und dem Vorplatz">
-  <div class="hero__shade"></div>
-</div>
-
-<!-- Unterseiten (Platzhalter) -->
-<main class="page" id="page" aria-live="polite"></main>
-
-<!-- Header (liegt über Startseite und Menü) -->
-<header class="header">
-  <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
-
-  <a class="logo" href="#" aria-label="ZKM Zentrum für Kunst und Medien Karlsruhe">
-    <span class="logo__row">
-      <span class="logo__zkm">ZKM</span>
-      <svg class="logo__badge" viewBox="0 0 116 46" aria-hidden="true">
-        <rect x="0" y="0" width="116" height="46" rx="12" fill="#fff"/>
-        <g fill="#000">
-          <polygon points="10,36 22,10 28,10 16,36"/>
-          <polygon points="22,36 34,10 40,10 28,36"/>
-          <polygon points="34,36 46,10 52,10 40,36"/>
-          <rect x="56" y="10" width="6" height="26"/>
-          <polygon points="62,23 74,10 82,10 69,23 82,36 74,36"/>
-          <rect x="86" y="10" width="5" height="26"/>
-          <rect x="95" y="10" width="5" height="26"/>
-          <rect x="104" y="10" width="5" height="26"/>
-        </g>
-      </svg>
-    </span>
-    <span class="logo__long">Zentrum für<br>Kunst<br>und Medien<br></span>
-    <span class="logo__city">Karlsruhe</span>
-  </a>
-
-  <nav class="meta" aria-label="Servicenavigation">
-    <a href="#">Digital</a>
-    <a href="#">Shop</a>
-    <a href="#">Newsletter</a>
-    <a href="#">Presse</a>
-    <a href="#" class="icon" aria-label="Leichte Sprache">
-      <svg viewBox="0 0 24 24"><path d="M12 4 4 7v12l8-3 8 3V7l-8-3Zm0 0v12M4 7l8 3 8-3M8 9.5v3M16 9.5v3"/></svg>
-    </a>
-    <a href="#" class="icon" aria-label="Gebärdensprache">
-      <svg viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12m0-6.5V4.5a1.5 1.5 0 0 1 3 0V12m0-6a1.5 1.5 0 0 1 3 0v6m0-3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7l-3-4.5a1.6 1.6 0 0 1 2.6-1.8L8 14"/></svg>
-    </a>
-    <a href="#" class="icon" aria-label="Sprache wählen">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5Z"/></svg>
-    </a>
-    <a href="#" class="icon" aria-label="Suche">
-      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-    </a>
-  </nav>
-</header>
-
-<!-- Menü-Overlay -->
-<div class="menu" id="menu">
-  <div class="menu__panel">
-    <div class="menu__levels" id="levels"></div>
-  </div>
-  <div class="collage">
-    <figure class="tile c1">
-      <img src="img/collage-1.jpg" alt="">
-      <figcaption><strong>Video Visions</strong><span>Frühe Videokunst zwischen Pop und Protest<br>→ bis 14. März 2027</span></figcaption>
-    </figure>
-    <figure class="tile c2">
-      <img src="img/collage-2.jpg" alt="">
-      <figcaption><strong>Archiv der Gegenwart</strong><span>Fotografie, Film und Dokument im Dialog<br>→ bis 30. Mai 2027</span></figcaption>
-    </figure>
-    <figure class="tile c3">
-      <img src="img/collage-3.jpg" alt="">
-      <figcaption><strong>Chain Reaction</strong><span>Ein Parcours über Ursache und Wirkung<br>→ bis 18. Apr. 2027</span></figcaption>
-    </figure>
-    <figure class="tile c4">
-      <img src="img/collage-4.jpg" alt="">
-      <figcaption><strong>Red Matter</strong><span>Kinetische Skulpturen in Bewegung<br>→ bis 7. Feb. 2027</span></figcaption>
-    </figure>
-    <figure class="tile c5">
-      <img src="img/collage-5.jpg" alt="">
-      <figcaption><strong>Silver Egg</strong><span>Die Sinnlichkeit der Medienkunst<br>→ bis 21. Feb. 2027</span></figcaption>
-    </figure>
-  </div>
-</div>
-
-<script src="menu.js"></script>
+  <ul class="cards">
+    <li>
+      <a class="card" href="menu-1.html">
+        <img src="img/collage-1.jpg" alt="">
+        <span class="card__body">
+          <span class="card__num">01</span>
+          <strong>Menü 1</strong>
+          <span class="card__text">Mehrstufiges Overlay mit Bildcollage</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="menu-2.html">
+        <img src="img/collage-3.jpg" alt="">
+        <span class="card__body">
+          <span class="card__num">02</span>
+          <strong>Menü 2</strong>
+          <span class="card__text"><em>In Vorbereitung</em></span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="menu-3.html">
+        <img src="img/collage-5.jpg" alt="">
+        <span class="card__body">
+          <span class="card__num">03</span>
+          <strong>Menü 3</strong>
+          <span class="card__text"><em>In Vorbereitung</em></span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</main>
 </body>
 </html>

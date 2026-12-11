@@ -2,7 +2,7 @@
 // Der zuletzt bewusst gehoverte Streifen bleibt offen:
 // - kurze Verweilzeit, damit beim Wegbewegen der Maus über andere Streifen nichts umspringt
 // - Auswahl bleibt beim Schließen/Öffnen des Menüs und beim Seitenwechsel erhalten
-// Die Ausstellungen sind bewusst nicht klickbar.
+// Ein Klick auf den Streifen führt zur Ausstellungsseite (Link liegt über dem ganzen Streifen).
 (() => {
   const panels = [...document.querySelectorAll(".acc .panel")];
   const KEY = "menu3-active";
@@ -23,6 +23,6 @@
       timer = setTimeout(() => activate(i), DWELL);
     });
     panel.addEventListener("mouseleave", () => clearTimeout(timer));
-    panel.addEventListener("focus", () => activate(i));
+    panel.addEventListener("focusin", () => activate(i)); // Tastatur: Link im Streifen bekommt Fokus
   });
 })();

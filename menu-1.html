@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="menu1.css">
+<script>/* Option „Runde Ecken“ von der Auswahlseite übernehmen (vor dem Zeichnen) */
+try { if (localStorage.getItem("zkm-rounded") === "1") document.documentElement.classList.add("is-rounded"); } catch (e) {}</script>
 </head>
 <body>
 
@@ -112,23 +114,28 @@
   <div class="collage">
     <figure class="tile c1">
       <img src="Bilder/collage-1.jpg" alt="">
-      <figcaption><strong>Video Visions</strong><span>Frühe Videokunst zwischen Pop und Protest<br>→ bis 14. März 2027</span></figcaption>
+      <figcaption><strong>Hidden on Tape</strong><span>Frühe Videokunst in Europa<br>→ bis 30. Mai 2027</span></figcaption>
+      <a class="tile__link" href="#/programm/ausstellungen/hidden-on-tape" aria-label="Ausstellung Hidden on Tape"></a>
     </figure>
     <figure class="tile c2">
       <img src="Bilder/collage-2.jpg" alt="">
-      <figcaption><strong>Archiv der Gegenwart</strong><span>Fotografie, Film und Dokument im Dialog<br>→ bis 30. Mai 2027</span></figcaption>
+      <figcaption><strong>Der Fernseher als Galerie</strong><span>Fernsehen als Ausstellungsraum<br>→ bis 10. Januar 2027</span></figcaption>
+      <a class="tile__link" href="#/programm/ausstellungen/der-fernseher-als-galerie" aria-label="Ausstellung Der Fernseher als Galerie"></a>
     </figure>
     <figure class="tile c3">
       <img src="Bilder/collage-3.jpg" alt="">
       <figcaption><strong>Chain Reaction</strong><span>Ein Parcours über Ursache und Wirkung<br>→ bis 18. Apr. 2027</span></figcaption>
+      <a class="tile__link" href="#/programm/ausstellungen/chain-reaction" aria-label="Ausstellung Chain Reaction"></a>
     </figure>
     <figure class="tile c4">
       <img src="Bilder/collage-4.jpg" alt="">
-      <figcaption><strong>Red Matter</strong><span>Kinetische Skulpturen in Bewegung<br>→ bis 7. Feb. 2027</span></figcaption>
+      <figcaption><strong>The Story That Never Ends</strong><span>Kinetische Kleider in Bewegung<br>→ bis 21. Mai 2027</span></figcaption>
+      <a class="tile__link" href="#/programm/ausstellungen/the-story-that-never-ends" aria-label="Ausstellung The Story That Never Ends"></a>
     </figure>
     <figure class="tile c5">
       <img src="Bilder/collage-5.jpg" alt="">
       <figcaption><strong>Silver Egg</strong><span>Die Sinnlichkeit der Medienkunst<br>→ bis 21. Feb. 2027</span></figcaption>
+      <a class="tile__link" href="#/programm/ausstellungen/silver-egg" aria-label="Ausstellung Silver Egg"></a>
     </figure>
   </div>
 </div>

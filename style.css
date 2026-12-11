@@ -256,7 +256,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   grid-template-rows: 248fr 246fr 247fr;
   gap: var(--gap);
 }
-.tile { position: relative; margin: 0; min-height: 0; overflow: hidden; cursor: default; }
+.tile { position: relative; margin: 0; min-height: 0; overflow: hidden; cursor: pointer; }
+.tile__link { position: absolute; inset: 0; z-index: 2; }
+.tile__link:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
 
 /* Hover: Verlauf von unten + Titel und zweizeilige Unterzeile (nicht klickbar) */
@@ -391,3 +393,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .proto-home span { max-width: 0; overflow: hidden; opacity: 0; transition: max-width .3s var(--ease), opacity .2s; }
 .proto-home:hover, .proto-home:focus-visible { gap: 8px; padding: 0 16px 0 12px; }
 .proto-home:hover span, .proto-home:focus-visible span { max-width: 140px; opacity: 1; }
+
+/* ---------- Option „Runde Ecken“ (Menü 1 und 3, auf der Auswahlseite einstellbar) ---------- */
+.is-rounded .tile { border-radius: 28px; }
+.is-rounded .page__img { border-radius: 28px; }

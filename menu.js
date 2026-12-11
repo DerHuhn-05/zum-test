@@ -77,6 +77,30 @@
   })(MENU, null, 1);
   const ancestors = (n) => { const a = []; while (n) { a.unshift(n); n = n.parent; } return a; };
 
+  /* ---------- Ausstellungsseiten (Ziel der Bildkacheln/Streifen) ---------- */
+  const EXHIBITIONS = [
+    { slug: "hidden-on-tape", title: "Hidden on Tape", sub: "Frühe Videokunst in Europa", date: "bis 30. Mai 2027", img: "hidden-on-tape.jpg" },
+    { slug: "the-story-that-never-ends", title: "The Story That Never Ends", sub: "Kinetische Kleider in Bewegung", date: "bis 21. Mai 2027", img: "story-that-never-ends.jpg" },
+    { slug: "der-fernseher-als-galerie", title: "Der Fernseher als Galerie", sub: "Fernsehen als Ausstellungsraum", date: "bis 10. Januar 2027", img: "fernseher-als-galerie.jpg" },
+    { slug: "silver-egg", title: "Silver Egg", sub: "Die Sinnlichkeit der Medienkunst", date: "bis 21. Feb. 2027", img: "silver-egg.jpg" },
+    { slug: "chain-reaction", title: "Chain Reaction", sub: "Ein Parcours über Ursache und Wirkung", date: "bis 18. Apr. 2027", img: "chain-reaction.jpg" },
+  ];
+  const exParent = byPath.get("/programm/ausstellungen");
+  EXHIBITIONS.forEach((e) => {
+    const n = {
+      label: e.title, title: e.title, parent: exParent,
+      path: "/programm/ausstellungen/" + e.slug,
+      imgSrc: "Bilder/" + e.img,
+      lead: `${e.sub}. Die Ausstellung läuft ${e.date}.`,
+      body: [
+        `„${e.title}“ ist eine Platzhalterseite für die Ausstellung. Hier stehen später eine Einführung, Hintergründe zu den Werken und den beteiligten Künstler*innen sowie Hinweise zum Begleitprogramm.`,
+        "Der Text wird von der Redaktion ergänzt. Bilder, Termine für Führungen und Veranstaltungen zur Ausstellung können je nach Bedarf hinzukommen.",
+      ],
+      facts: [["Laufzeit", e.date.replace(/^bis /, "bis ")], ["Eintritt", "im Museumsticket enthalten"], ["Führungen", "Sa – So, 15 Uhr"]],
+    };
+    byPath.set(n.path, n);
+  });
+
   /* ---------- DOM ---------- */
   const root = document.documentElement;
   const toggle = document.querySelector(".menu-toggle");
@@ -129,7 +153,9 @@
   function open() {
     // Menü dort öffnen, wo man sich gerade befindet
     const cur = byPath.get(location.hash.slice(1));
-    stack = cur ? ancestors(cur.children ? cur : cur.parent) : [];
+    let target = cur && (cur.children ? cur : cur.parent);
+    while (target && !target.children) target = target.parent; // z. B. Ausstellungsseiten
+    stack = target ? ancestors(target) : [];
     renderLevel("open");
     root.classList.add("is-open");
     toggle.setAttribute("aria-expanded", "true");
@@ -145,6 +171,11 @@
   }
 
   toggle.addEventListener("click", () => (root.classList.contains("is-open") ? close() : open()));
+
+  // Klick auf eine Ausstellung (Kachel/Streifen) im Menü: Menü schließen, Seite öffnen
+  document.getElementById("menu").addEventListener("click", (e) => {
+    if (e.target.closest(".tile__link, .panel__link")) close(false);
+  });
 
   // Logo → Startseite des Klickdummys (Heldenbild), nicht die Auswahlseite
   document.querySelector(".logo").addEventListener("click", (e) => {
@@ -184,7 +215,7 @@
         <nav class="crumbs" aria-label="Brotkrumen"><a href="#">Start</a>${crumbs ? "<span>/</span>" + crumbs : ""}</nav>
         <h1${n.ph ? ' class="ph"' : ""}>${esc(n.title)}</h1>
         <span class="tag">Platzhalterseite</span>
-        <img class="page__img" src="Bilder/collage-${n.img}.jpg" alt="">
+        <img class="page__img" src="${n.imgSrc || `Bilder/collage-${n.img}.jpg`}" alt="">
         <p class="lead">${esc(t.lead)}</p>
         ${t.body.map((p) => `<p>${esc(p)}</p>`).join("")}
         ${n.facts ? `<dl class="facts">${n.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>

@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="menu3.css">
+<script>/* Option „Runde Ecken“ von der Auswahlseite übernehmen (vor dem Zeichnen) */
+try { if (localStorage.getItem("zkm-rounded") === "1") document.documentElement.classList.add("is-rounded"); } catch (e) {}</script>
 </head>
 <body>
 
@@ -110,7 +112,7 @@
     <div class="menu__levels" id="levels"></div>
   </div>
   <div class="acc">
-    <article class="panel is-active" style="--c1:#FA00FF; --c2:#02BE40; --n:0" tabindex="0" aria-label="Hidden on Tape, bis 30. Mai 2027">
+    <article class="panel is-active" style="--c1:#FA00FF; --c2:#02BE40; --n:0">
       <div class="panel__media"><img src="Bilder/hidden-on-tape.jpg" alt=""></div>
       <div class="panel__card">
         <h3>Hidden on Tape</h3>
@@ -122,9 +124,10 @@
         <span class="panel__vert"><strong>Hidden on Tape</strong><span>bis 30. Mai 2027</span></span>
         <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
       </div>
+      <a class="panel__link" href="#/programm/ausstellungen/hidden-on-tape" aria-label="Ausstellung Hidden on Tape"></a>
       <span class="panel__num">01</span>
     </article>
-    <article class="panel" style="--c1:#FB5467; --c2:#760606; --n:1" tabindex="0" aria-label="The Story That Never Ends, bis 21. Mai 2027">
+    <article class="panel" style="--c1:#FB5467; --c2:#760606; --n:1">
       <div class="panel__media"><img src="Bilder/story-that-never-ends.jpg" alt=""></div>
       <div class="panel__card">
         <h3>The Story That Never Ends</h3>
@@ -136,9 +139,10 @@
         <span class="panel__vert"><strong>The Story That Never Ends</strong><span>bis 21. Mai 2027</span></span>
         <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
       </div>
+      <a class="panel__link" href="#/programm/ausstellungen/the-story-that-never-ends" aria-label="Ausstellung The Story That Never Ends"></a>
       <span class="panel__num">02</span>
     </article>
-    <article class="panel" style="--c1:#EADACB; --c2:#695C4D; --num:#000; --n:2" tabindex="0" aria-label="Der Fernseher als Galerie, bis 10. Januar 2027">
+    <article class="panel" style="--c1:#EADACB; --c2:#695C4D; --num:#000; --n:2">
       <div class="panel__media"><img src="Bilder/fernseher-als-galerie.jpg" alt=""></div>
       <div class="panel__card">
         <h3>Der Fernseher als Galerie</h3>
@@ -150,9 +154,10 @@
         <span class="panel__vert"><strong>Der Fernseher als Galerie</strong><span>bis 10. Januar 2027</span></span>
         <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
       </div>
+      <a class="panel__link" href="#/programm/ausstellungen/der-fernseher-als-galerie" aria-label="Ausstellung Der Fernseher als Galerie"></a>
       <span class="panel__num">03</span>
     </article>
-    <article class="panel" style="--c1:#E196CC; --c2:#EFDFE4; --num:#000; --fg:#000; --n:3" tabindex="0" aria-label="Silver Egg, bis 21. Feb. 2027">
+    <article class="panel" style="--c1:#E196CC; --c2:#EFDFE4; --num:#000; --fg:#000; --n:3">
       <div class="panel__media"><img src="Bilder/silver-egg.jpg" alt=""></div>
       <div class="panel__card">
         <h3>Silver Egg</h3>
@@ -164,9 +169,10 @@
         <span class="panel__vert"><strong>Silver Egg</strong><span>bis 21. Feb. 2027</span></span>
         <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
       </div>
+      <a class="panel__link" href="#/programm/ausstellungen/silver-egg" aria-label="Ausstellung Silver Egg"></a>
       <span class="panel__num">04</span>
     </article>
-    <article class="panel" style="--c1:#E62619; --c2:#FF703C; --n:4" tabindex="0" aria-label="Chain Reaction, bis 18. Apr. 2027">
+    <article class="panel" style="--c1:#E62619; --c2:#FF703C; --n:4">
       <div class="panel__media"><img src="Bilder/chain-reaction.jpg" alt=""></div>
       <div class="panel__card">
         <h3>Chain Reaction</h3>
@@ -178,6 +184,7 @@
         <span class="panel__vert"><strong>Chain Reaction</strong><span>bis 18. Apr. 2027</span></span>
         <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
       </div>
+      <a class="panel__link" href="#/programm/ausstellungen/chain-reaction" aria-label="Ausstellung Chain Reaction"></a>
       <span class="panel__num">05</span>
     </article>
   </div>

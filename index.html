@@ -17,8 +17,22 @@
       Klickdummys
     </span>
     <h1>Menü-Varianten</h1>
-    <p>Drei Ansätze für die Hauptnavigation. Wähle eine Variante, um den Klickdummy zu öffnen. Über den Button unten rechts kommst du jederzeit hierher zurück.</p>
+    <p>Drei Ansätze für die Hauptnavigation. Wähle eine Variante, um den Klickdummy zu öffnen. Über den Button unten rechts kommst du jederzeit hierher zurück. Optionen gelten für alle Varianten, die sie betreffen.</p>
   </header>
+
+  <section class="options" aria-label="Optionen">
+    <label class="option">
+      <span class="option__icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11a7 7 0 0 1 7-7h9"/><path d="M4 20h4M20 4v4" opacity=".45"/></svg>
+      </span>
+      <span class="option__text">
+        <strong>Runde Ecken</strong>
+        <span>Rundet in Menü 1 und Menü 3 die Bilder und Farbverläufe ab.</span>
+      </span>
+      <input type="checkbox" id="opt-rounded" role="switch">
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+  </section>
 
   <ul class="cards">
     <li>
@@ -108,5 +122,11 @@
     </ul>
   </section>
 </main>
+<script>
+  // Einstellung „Runde Ecken“ merken (gilt für Menü 1 und 3)
+  const opt = document.getElementById("opt-rounded");
+  try { opt.checked = localStorage.getItem("zkm-rounded") === "1"; } catch (e) {}
+  opt.addEventListener("change", () => { try { localStorage.setItem("zkm-rounded", opt.checked ? "1" : "0"); } catch (e) {} });
+</script>
 </body>
 </html>

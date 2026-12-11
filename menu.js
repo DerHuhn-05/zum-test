@@ -144,6 +144,14 @@
   }
 
   toggle.addEventListener("click", () => (root.classList.contains("is-open") ? close() : open()));
+
+  // Logo → Startseite des Klickdummys (Heldenbild), nicht die Auswahlseite
+  document.querySelector(".logo").addEventListener("click", (e) => {
+    e.preventDefault();
+    if (root.classList.contains("is-open")) close(false);
+    if (location.hash) history.pushState(null, "", location.pathname);
+    renderPage();
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || !root.classList.contains("is-open")) return;
     if (stack.length) { stack.pop(); renderLevel("back"); } else close();

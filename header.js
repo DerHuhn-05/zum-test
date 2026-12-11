@@ -50,6 +50,6 @@
     wasOpen = open;
     root.classList.add("hdr-anim");
     clearTimeout(timer);
-    timer = setTimeout(() => root.classList.remove("hdr-anim"), 700);
+    timer = setTimeout(() => root.classList.remove("hdr-anim"), 800);
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
 })();

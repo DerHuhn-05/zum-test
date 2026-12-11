@@ -178,7 +178,7 @@
         <nav class="crumbs" aria-label="Brotkrumen"><a href="#">Start</a>${crumbs ? "<span>/</span>" + crumbs : ""}</nav>
         <h1${n.ph ? ' class="ph"' : ""}>${esc(n.title)}</h1>
         <span class="tag">Platzhalterseite</span>
-        <img class="page__img" src="img/collage-${n.img}.jpg" alt="">
+        <img class="page__img" src="Bilder/collage-${n.img}.jpg" alt="">
         <p class="lead">${esc(t.lead)}</p>
         ${t.body.map((p) => `<p>${esc(p)}</p>`).join("")}
         ${n.facts ? `<dl class="facts">${n.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>

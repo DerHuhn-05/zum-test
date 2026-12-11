@@ -3,18 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menü 3 – Klickdummy</title>
+<title>Menü 3 – ZKM Karlsruhe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="chooser.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu3.css">
 </head>
 <body>
-<main class="soon">
-  <p class="kicker">Klickdummy 03</p>
-  <h1>Menü 3</h1>
-  <p><em>In Vorbereitung.</em> Diese Variante ist noch ein Platzhalter und wird ergänzt.</p>
-  <a class="back" href="index.html"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M20 11H3M10 3.5 2.5 11l7.5 7.5"/></svg><span>zur Auswahl</span></a>
-</main>
+
+<!-- Startseite -->
+<div class="hero" aria-label="Startseite">
+  <img class="hero__img" src="Bilder/hero.jpg" alt="Luftaufnahme des ZKM-Gebäudes mit dem gläsernen Kubus und dem Vorplatz">
+  <div class="hero__shade"></div>
+</div>
+
+<!-- Unterseiten (Platzhalter) -->
+<main class="page" id="page" aria-live="polite"></main>
+
+<!-- Header (liegt über Startseite und Menü) -->
+<header class="header">
+  <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <a class="logo" href="menu-3.html" aria-label="ZKM Zentrum für Kunst und Medien Karlsruhe">
+    <span class="logo__row">
+      <span class="logo__zkm">ZKM</span>
+      <svg class="logo__badge" viewBox="0 0 116 46" aria-hidden="true">
+        <rect x="0" y="0" width="116" height="46" rx="12" fill="#fff"/>
+        <g fill="#000">
+          <polygon points="10,36 22,10 28,10 16,36"/>
+          <polygon points="22,36 34,10 40,10 28,36"/>
+          <polygon points="34,36 46,10 52,10 40,36"/>
+          <rect x="56" y="10" width="6" height="26"/>
+          <polygon points="62,23 74,10 82,10 69,23 82,36 74,36"/>
+          <rect x="86" y="10" width="5" height="26"/>
+          <rect x="95" y="10" width="5" height="26"/>
+          <rect x="104" y="10" width="5" height="26"/>
+        </g>
+      </svg>
+    </span>
+    <span class="logo__long">Zentrum für<br>Kunst<br>und Medien<br></span>
+    <span class="logo__city">Karlsruhe</span>
+  </a>
+
+  <nav class="meta" aria-label="Servicenavigation">
+    <a href="#">Digital</a>
+    <a href="#">Shop</a>
+    <a href="#">Newsletter</a>
+    <a href="#">Presse</a>
+    <a href="#" class="icon" aria-label="Leichte Sprache">
+      <svg viewBox="0 0 24 24"><path d="M12 4 4 7v12l8-3 8 3V7l-8-3Zm0 0v12M4 7l8 3 8-3M8 9.5v3M16 9.5v3"/></svg>
+    </a>
+    <a href="#" class="icon" aria-label="Gebärdensprache">
+      <svg viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12m0-6.5V4.5a1.5 1.5 0 0 1 3 0V12m0-6a1.5 1.5 0 0 1 3 0v6m0-3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7l-3-4.5a1.6 1.6 0 0 1 2.6-1.8L8 14"/></svg>
+    </a>
+    <a href="#" class="icon" aria-label="Sprache wählen">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5Z"/></svg>
+    </a>
+    <a href="#" class="icon" aria-label="Suche">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    </a>
+  </nav>
+</header>
+
+<!-- Menü-Overlay -->
+<div class="menu" id="menu">
+  <div class="menu__panel">
+    <div class="menu__levels" id="levels"></div>
+  </div>
+  <div class="acc">
+    <article class="panel is-active" style="--c1:#00d84a; --c2:#1a2cff; --n:0" tabindex="0" aria-label="Hidden on Tape, bis 30. Mai 2027">
+      <div class="panel__media"><img src="Bilder/hidden-on-tape.jpg" alt=""></div>
+      <div class="panel__card">
+        <h3>Hidden on Tape</h3>
+        <p class="panel__sub">Frühe Videokunst in Europa</p>
+        <p class="panel__date">→ bis 30. Mai 2027</p>
+        <div class="panel__btns"><span class="btn btn--dark">Zur Ausstellung <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="btn">Tickets</span></div>
+      </div>
+      <div class="panel__strip" aria-hidden="true">
+        <span class="panel__vert"><strong>Hidden on Tape</strong><span>bis 30. Mai 2027</span></span>
+        <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
+      </div>
+      <span class="panel__num">01</span>
+    </article>
+    <article class="panel" style="--c1:#e040e8; --c2:#4a2cf0; --n:1" tabindex="0" aria-label="Silver Egg, bis 21. Feb. 2027">
+      <div class="panel__media"><img src="Bilder/silver-egg.jpg" alt=""></div>
+      <div class="panel__card">
+        <h3>Silver Egg</h3>
+        <p class="panel__sub">Die Sinnlichkeit der Medienkunst</p>
+        <p class="panel__date">→ bis 21. Feb. 2027</p>
+        <div class="panel__btns"><span class="btn btn--dark">Zur Ausstellung <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="btn">Tickets</span></div>
+      </div>
+      <div class="panel__strip" aria-hidden="true">
+        <span class="panel__vert"><strong>Silver Egg</strong><span>bis 21. Feb. 2027</span></span>
+        <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
+      </div>
+      <span class="panel__num">02</span>
+    </article>
+    <article class="panel" style="--c1:#00b8d4; --c2:#1450e0; --n:2" tabindex="0" aria-label="Der Fernseher als Galerie, bis 10. Januar 2027">
+      <div class="panel__media"><img src="Bilder/fernseher-als-galerie.jpg" alt=""></div>
+      <div class="panel__card">
+        <h3>Der Fernseher als Galerie</h3>
+        <p class="panel__sub">Fernsehen als Ausstellungsraum</p>
+        <p class="panel__date">→ bis 10. Januar 2027</p>
+        <div class="panel__btns"><span class="btn btn--dark">Zur Ausstellung <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="btn">Tickets</span></div>
+      </div>
+      <div class="panel__strip" aria-hidden="true">
+        <span class="panel__vert"><strong>Der Fernseher als Galerie</strong><span>bis 10. Januar 2027</span></span>
+        <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
+      </div>
+      <span class="panel__num">03</span>
+    </article>
+    <article class="panel" style="--c1:#d0158a; --c2:#e8162c; --n:3" tabindex="0" aria-label="The Story That Never Ends, bis 21. Mai 2027">
+      <div class="panel__media"><img src="Bilder/story-that-never-ends.jpg" alt=""></div>
+      <div class="panel__card">
+        <h3>The Story That Never Ends</h3>
+        <p class="panel__sub">Kinetische Kleider in Bewegung</p>
+        <p class="panel__date">→ bis 21. Mai 2027</p>
+        <div class="panel__btns"><span class="btn btn--dark">Zur Ausstellung <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="btn">Tickets</span></div>
+      </div>
+      <div class="panel__strip" aria-hidden="true">
+        <span class="panel__vert"><strong>The Story That Never Ends</strong><span>bis 21. Mai 2027</span></span>
+        <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
+      </div>
+      <span class="panel__num">04</span>
+    </article>
+    <article class="panel" style="--c1:#ff7a00; --c2:#e8133a; --n:4" tabindex="0" aria-label="Chain Reaction, bis 18. Apr. 2027">
+      <div class="panel__media"><img src="Bilder/chain-reaction.jpg" alt=""></div>
+      <div class="panel__card">
+        <h3>Chain Reaction</h3>
+        <p class="panel__sub">Ein Parcours über Ursache und Wirkung</p>
+        <p class="panel__date">→ bis 18. Apr. 2027</p>
+        <div class="panel__btns"><span class="btn btn--dark">Zur Ausstellung <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="btn">Tickets</span></div>
+      </div>
+      <div class="panel__strip" aria-hidden="true">
+        <span class="panel__vert"><strong>Chain Reaction</strong><span>bis 18. Apr. 2027</span></span>
+        <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
+      </div>
+      <span class="panel__num">05</span>
+    </article>
+  </div>
+  <address class="menu__address">ZKM | Zentrum für Kunst und Medien<br>Lorenzstraße 19 · 76135 Karlsruhe</address>
+</div>
+
+<script src="menu.js"></script>
+<script src="menu3.js"></script>
 </body>
 </html>

@@ -1,0 +1,113 @@
+/* Menü 3 – Menülogik wie Menü 1 (links), rechts Ausstellungs-Akkordeon
+   (baut auf style.css auf) */
+
+/* ---------- Linke Menüspalte ---------- */
+.menu__panel { width: 547px; }
+
+.level { padding: 0 120px 120px 56px; }
+.level--1 { padding-right: 199px; }
+
+.level--1 ul { margin-top: 62px; }
+.level--1 li + li { margin-top: 26px; }
+.level--1 .row { font-size: 44px; line-height: 50px; font-weight: 700; }
+.level--1 .row__link { max-width: none; }
+
+.back { left: 56px; top: 24px; }
+.level--2 h2 { margin-top: 78px; }
+.level--3 h2 { margin-top: 84px; }
+
+/* ---------- Akkordeon ---------- */
+.acc {
+  position: absolute; top: 185px; left: 547px; bottom: 35px;
+  display: flex; gap: 8px;
+}
+
+.panel {
+  --open: 368px;
+  --closed: 104px;
+  position: relative; overflow: hidden;
+  flex: none; width: var(--closed);
+  background: #000;
+  cursor: default;
+  outline: none;
+  transition: width .55s var(--ease-slide);
+}
+.panel.is-active { width: var(--open); }
+.panel:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Bild + Karte haben feste Breite, damit beim Aufziehen nichts umbricht */
+.panel__media,
+.panel__card { position: absolute; left: 0; width: var(--open); }
+.panel__media { top: 0; bottom: 0; overflow: hidden; }
+.panel__media img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+  transform: scale(1.08); transition: transform .8s var(--ease);
+}
+.panel.is-active .panel__media img { transform: none; }
+
+.panel__card {
+  bottom: 0; min-height: 173px;
+  background: #fff; color: #000;
+  padding: 18px 20px 20px;
+}
+.panel__card h3 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.01em; }
+.panel__sub { margin: 2px 0 0; font-size: 17px; line-height: 24px; font-weight: 600; }
+.panel__date { margin: 2px 0 0; font-size: 15px; line-height: 22px; }
+.panel__btns { display: flex; gap: 8px; margin-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 37px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid #000; font-size: 15px; font-weight: 600;
+  transition: background .2s, color .2s;
+}
+.btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+.btn--dark { background: #000; color: #fff; }
+.btn:hover { background: #000; color: #fff; }
+.btn--dark:hover { background: #fff; color: #000; }
+.btn:hover svg { transform: translateX(3px); }
+
+/* Geschlossener Streifen: kräftiger Verlauf aus den dominanten Bildfarben */
+.panel__strip {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom in oklch, var(--c1), var(--c2));
+  transition: opacity .35s var(--ease);
+}
+.panel.is-active .panel__strip { opacity: 0; pointer-events: none; transition-delay: .1s; }
+.panel:not(.is-active) .panel__media,
+.panel:not(.is-active) .panel__card { visibility: hidden; transition: visibility 0s .4s; }
+
+.panel__vert {
+  position: absolute; left: 20px; bottom: 22px;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  display: flex; gap: 22px; white-space: nowrap;
+  font-size: 20px; line-height: 26px;
+}
+.panel__vert strong { font-weight: 700; }
+.panel__plus {
+  position: absolute; right: 16px; bottom: 22px; width: 16px; height: 16px;
+  fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round;
+  transition: transform .25s var(--ease);
+}
+.panel:hover .panel__plus { transform: rotate(90deg); }
+
+.panel__num {
+  position: absolute; z-index: 1; left: 20px; top: 18px;
+  font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: .01em;
+  pointer-events: none;
+}
+
+/* Aufbau beim Öffnen des Menüs */
+.is-open .panel { animation: panelIn .55s var(--ease) both; animation-delay: calc(.25s + var(--n) * 60ms); }
+@keyframes panelIn {
+  from { clip-path: inset(100% 0 0 0); transform: translateY(24px); }
+  to   { clip-path: inset(0 0 0 0); transform: none; }
+}
+
+.menu__address {
+  position: absolute; left: 57px; bottom: 22px;
+  font-style: normal; font-size: 14px; line-height: 21px; color: rgba(255,255,255,.7);
+}
+
+@media (max-width: 1100px) {
+  .acc { display: none; }
+}

@@ -26,8 +26,7 @@
 /* je 40px mehr Luft links und rechts der Trennlinien */
 .m2 .col--0 { width: 424px; padding: 11px 58px 0 0; }
 .m2 .col--1,
-.m2 .col--2 { width: 479px; padding: 0 54px 24px 55px; }
-.m2 .col--2 { padding-bottom: 0; }
+.m2 .col--2 { width: 479px; padding: 0 54px 0 55px; } /* kein Innenabstand unten: Linie endet mit dem letzten Punkt */
 
 /* Trennlinie links an Spalte 2 und 3 */
 .m2 .col--1::before,

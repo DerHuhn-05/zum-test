@@ -28,14 +28,25 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ph, .ph a { font-style: italic; }
 
 /* ---------- Startseite ---------- */
-.hero { position: fixed; inset: 0; }
+.hero { position: relative; height: 100vh; min-height: 560px; }
 .hero__img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero__shade {
-  position: absolute; inset: 0 0 auto 0; height: 320px;
-  background: linear-gradient(to bottom, rgba(0,0,0,.75), rgba(0,0,0,0));
-  pointer-events: none;
-}
-.is-page .hero { display: none; }
+.is-page .hero,
+.is-page .home { display: none; }
+
+/* Startseiten-Inhalt unter dem Heldenbild */
+.home { background: #fff; color: #000; padding: 96px 0 120px; }
+.home__inner { margin: 0 70px 0 137px; }
+.home h2 { margin: 0 0 40px; font-size: 48px; line-height: 1; font-weight: 700; letter-spacing: -.01em; }
+.home__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
+.home__grid li { display: flex; flex-direction: column; gap: 4px; }
+.home__grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin-bottom: 12px; }
+.home__grid strong { font-size: 22px; line-height: 1.2; font-weight: 700; }
+.home__grid span { font-size: 16px; font-weight: 500; }
+.home__grid em { font-style: normal; font-size: 14px; color: #555; }
+.home__visit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 96px; padding-top: 40px; border-top: 1px solid #000; }
+.home__visit h3 { margin: 0 0 12px; font-size: 24px; font-weight: 700; }
+.home__visit p { margin: 0; font-size: 17px; line-height: 1.6; }
+.home__note { margin: 48px 0 0; font-size: 13px; color: #777; }
 
 /* ---------- Header ---------- */
 .header {
@@ -46,7 +57,36 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   pointer-events: none;
 }
 .header > * { pointer-events: auto; }
-.is-page .header { background: #000; }
+
+/* Verlauf hinter dem Header (nur oben auf der Startseite), blendet beim Scrollen aus */
+.header::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 320px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.75), rgba(0,0,0,0));
+  opacity: calc(1 - var(--p, 0));
+  pointer-events: none;
+}
+.is-open .header::before,
+.is-page .header::before { opacity: 0; }
+
+/* Helle Kopie des Headers: weiße Maske, die sich von oben hereinschiebt */
+.header--light {
+  z-index: 21;
+  background: #fff; color: #000;
+  clip-path: inset(0 0 calc((1 - var(--p, 0)) * 100%) 0);
+}
+.header--light, .header--light * { pointer-events: none !important; }
+.header--light::before { display: none; }
+.header--light .logo__long { display: none; }
+.header--light .menu-toggle span { background: #000; }
+.header--light .meta svg { stroke: #000; }
+.header--light .logo__badge > rect { fill: #000; }
+.header--light .logo__badge g { fill: #fff; }
+.header--light .meta a.is-hover:not(.icon) { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Menü offen: Maske zieht sich zurück → weiße Schrift auf Schwarz */
+.is-open .header--light { clip-path: inset(0 0 100% 0); }
+.hdr-anim .header--light { transition: clip-path .6s var(--ease-slide); }
+.hdr-anim .header::before { transition: opacity .6s var(--ease-slide); }
 
 .menu-toggle {
   position: relative; width: 40px; height: 40px;
@@ -71,9 +111,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .logo__row { display: flex; align-items: flex-end; gap: 4px; }
 .logo__zkm { font-size: 30px; line-height: 1; padding-bottom: 2px; }
 .logo__badge { width: 116px; height: 46px; }
-.logo__long { display: block; overflow: hidden; max-height: 120px; transition: max-height .4s var(--ease-slide), opacity .25s; }
+.logo__long {
+  display: block; overflow: hidden; max-height: 120px;
+  opacity: var(--q, 1);
+  filter: blur(calc((1 - var(--q, 1)) * 6px));
+  transition: max-height .4s var(--ease-slide), opacity .25s, filter .25s;
+}
 .is-open .logo__long,
-.is-page .logo__long { max-height: 0; opacity: 0; }
+.is-page .logo__long,
+.is-scrolled .logo__long { max-height: 0; opacity: 0; }
+/* Unteres „Karlsruhe“ löst sich mit dem langen Schriftzug auf (Startseite) */
+.logo__city { display: block; opacity: var(--q, 1); filter: blur(calc((1 - var(--q, 1)) * 6px)); transition: opacity .25s, filter .25s; }
+.is-open .logo__city,
+.is-page .logo__city,
+.is-scrolled .logo__city,
+.header--light .logo__city { opacity: 1; filter: none; }
 
 .meta {
   margin: 62px 0 0 auto;
@@ -293,6 +345,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .level--3 h2 { margin-top: 60px; font-size: 36px; }
   .level--2 .row, .level--3 .row { font-size: 26px; }
   .page__inner { margin: 0 24px; }
+  .home__inner { margin: 0 24px; }
+  .home__grid, .home__visit { grid-template-columns: 1fr; }
   .page h1 { font-size: 42px; }
 }
 

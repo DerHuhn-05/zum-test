@@ -12,10 +12,13 @@
 <body>
 
 <!-- Startseite -->
-<main class="hero" aria-label="Startseite">
+<div class="hero" aria-label="Startseite">
   <img class="hero__img" src="img/hero.jpg" alt="Luftaufnahme des ZKM-Gebäudes mit dem gläsernen Kubus und dem Vorplatz">
   <div class="hero__shade"></div>
-</main>
+</div>
+
+<!-- Unterseiten (Platzhalter) -->
+<main class="page" id="page" aria-live="polite"></main>
 
 <!-- Header (liegt über Startseite und Menü) -->
 <header class="header">
@@ -65,7 +68,7 @@
 </header>
 
 <!-- Menü-Overlay -->
-<div class="menu" id="menu" hidden>
+<div class="menu" id="menu">
   <div class="menu__panel">
     <div class="menu__levels" id="levels"></div>
   </div>

@@ -17,23 +17,40 @@
   <img class="hero__img" src="Bilder/hero.jpg" alt="Luftaufnahme des ZKM-Gebäudes mit dem gläsernen Kubus und dem Vorplatz">
 </div>
 
-<!-- Startseiten-Inhalt (zum Scrollen; nicht klickbar) -->
-<section class="home" aria-label="Aktuell im ZKM">
+<!-- Startseiten-Inhalt: Ladeanzeigen als Platzhalter (zum Scrollen) -->
+<section class="home" aria-label="Inhalte werden geladen" aria-busy="true">
   <div class="home__inner">
-    <h2>Aktuell im ZKM</h2>
-    <ul class="home__grid">
-      <li><img src="Bilder/hidden-on-tape.jpg" alt=""><strong>Hidden on Tape</strong><span>Frühe Videokunst in Europa</span><em>→ bis 30. Mai 2027</em></li>
-      <li><img src="Bilder/silver-egg.jpg" alt=""><strong>Silver Egg</strong><span>Die Sinnlichkeit der Medienkunst</span><em>→ bis 21. Feb. 2027</em></li>
-      <li><img src="Bilder/fernseher-als-galerie.jpg" alt=""><strong>Der Fernseher als Galerie</strong><span>Fernsehen als Ausstellungsraum</span><em>→ bis 10. Januar 2027</em></li>
-      <li><img src="Bilder/story-that-never-ends.jpg" alt=""><strong>The Story That Never Ends</strong><span>Kinetische Kleider in Bewegung</span><em>→ bis 21. Mai 2027</em></li>
-      <li><img src="Bilder/chain-reaction.jpg" alt=""><strong>Chain Reaction</strong><span>Ein Parcours über Ursache und Wirkung</span><em>→ bis 18. Apr. 2027</em></li>
-    </ul>
-    <div class="home__visit">
-      <div><h3>Öffnungszeiten</h3><p>Mi – Fr 10 – 18 Uhr<br>Sa – So 11 – 18 Uhr<br>Mo – Di geschlossen</p></div>
-      <div><h3>Eintritt</h3><p>Regulär 12 €<br>Ermäßigt 8 €<br>Unter 18 Jahren frei</p></div>
-      <div><h3>Anfahrt</h3><p>Lorenzstraße 19<br>76135 Karlsruhe</p></div>
+    <div class="sk sk-title"></div>
+    <div class="sk-grid">
+        <div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-line w70"></div><div class="sk sk-line w50 thin"></div><div class="sk sk-line w30 thin"></div></div>
+        <div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-line w70"></div><div class="sk sk-line w50 thin"></div><div class="sk sk-line w30 thin"></div></div>
+        <div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-line w70"></div><div class="sk sk-line w50 thin"></div><div class="sk sk-line w30 thin"></div></div>
     </div>
-    <p class="home__note">Platzhalterinhalt mit Beispieldaten</p>
+
+    <div class="sk-feature">
+      <div class="sk sk-wide"></div>
+      <div class="sk-feature__text">
+        <div class="sk sk-line w40"></div>
+        <div class="sk sk-line w90 thin"></div>
+        <div class="sk sk-line w80 thin"></div>
+        <div class="sk sk-line w60 thin"></div>
+        <div class="sk sk-btn"></div>
+      </div>
+    </div>
+
+    <div class="sk sk-title short"></div>
+    <div class="sk-grid four">
+        <div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-line w70"></div><div class="sk sk-line w50 thin"></div><div class="sk sk-line w30 thin"></div></div>
+        <div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-line w70"></div><div class="sk sk-line w50 thin"></div><div class="sk sk-line w30 thin"></div></div>
+        <div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-line w70"></div><div class="sk sk-line w50 thin"></div><div class="sk sk-line w30 thin"></div></div>
+        <div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-line w70"></div><div class="sk sk-line w50 thin"></div><div class="sk sk-line w30 thin"></div></div>
+    </div>
+
+    <div class="sk-cols">
+      <div><div class="sk sk-line w50"></div><div class="sk sk-line w80 thin"></div><div class="sk sk-line w70 thin"></div><div class="sk sk-line w60 thin"></div></div>
+      <div><div class="sk sk-line w40"></div><div class="sk sk-line w70 thin"></div><div class="sk sk-line w80 thin"></div><div class="sk sk-line w50 thin"></div></div>
+      <div><div class="sk sk-line w60"></div><div class="sk sk-line w60 thin"></div><div class="sk sk-line w90 thin"></div></div>
+    </div>
   </div>
 </section>
 
@@ -107,16 +124,16 @@
       </div>
       <span class="panel__num">01</span>
     </article>
-    <article class="panel" style="--c1:hsl(224 100% 52%); --c2:hsl(275 100% 52%); --n:1" tabindex="0" aria-label="Silver Egg, bis 21. Feb. 2027">
-      <div class="panel__media"><img src="Bilder/silver-egg.jpg" alt=""></div>
+    <article class="panel" style="--c1:hsl(38 100% 52%); --c2:hsl(358 100% 52%); --n:1" tabindex="0" aria-label="The Story That Never Ends, bis 21. Mai 2027">
+      <div class="panel__media"><img src="Bilder/story-that-never-ends.jpg" alt=""></div>
       <div class="panel__card">
-        <h3>Silver Egg</h3>
-        <p class="panel__sub">Die Sinnlichkeit der Medienkunst</p>
-        <p class="panel__date">→ bis 21. Feb. 2027</p>
+        <h3>The Story That Never Ends</h3>
+        <p class="panel__sub">Kinetische Kleider in Bewegung</p>
+        <p class="panel__date">→ bis 21. Mai 2027</p>
         <div class="panel__btns"><span class="btn btn--dark">Zur Ausstellung <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="btn">Tickets</span></div>
       </div>
       <div class="panel__strip" aria-hidden="true">
-        <span class="panel__vert"><strong>Silver Egg</strong><span>bis 21. Feb. 2027</span></span>
+        <span class="panel__vert"><strong>The Story That Never Ends</strong><span>bis 21. Mai 2027</span></span>
         <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
       </div>
       <span class="panel__num">02</span>
@@ -135,16 +152,16 @@
       </div>
       <span class="panel__num">03</span>
     </article>
-    <article class="panel" style="--c1:hsl(38 100% 52%); --c2:hsl(358 100% 52%); --n:3" tabindex="0" aria-label="The Story That Never Ends, bis 21. Mai 2027">
-      <div class="panel__media"><img src="Bilder/story-that-never-ends.jpg" alt=""></div>
+    <article class="panel" style="--c1:hsl(224 100% 52%); --c2:hsl(275 100% 52%); --n:3" tabindex="0" aria-label="Silver Egg, bis 21. Feb. 2027">
+      <div class="panel__media"><img src="Bilder/silver-egg.jpg" alt=""></div>
       <div class="panel__card">
-        <h3>The Story That Never Ends</h3>
-        <p class="panel__sub">Kinetische Kleider in Bewegung</p>
-        <p class="panel__date">→ bis 21. Mai 2027</p>
+        <h3>Silver Egg</h3>
+        <p class="panel__sub">Die Sinnlichkeit der Medienkunst</p>
+        <p class="panel__date">→ bis 21. Feb. 2027</p>
         <div class="panel__btns"><span class="btn btn--dark">Zur Ausstellung <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="btn">Tickets</span></div>
       </div>
       <div class="panel__strip" aria-hidden="true">
-        <span class="panel__vert"><strong>The Story That Never Ends</strong><span>bis 21. Mai 2027</span></span>
+        <span class="panel__vert"><strong>Silver Egg</strong><span>bis 21. Feb. 2027</span></span>
         <svg class="panel__plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
       </div>
       <span class="panel__num">04</span>

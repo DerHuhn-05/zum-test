@@ -33,20 +33,39 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .is-page .hero,
 .is-page .home { display: none; }
 
-/* Startseiten-Inhalt unter dem Heldenbild */
-.home { background: #fff; color: #000; padding: 96px 0 120px; }
+/* Startseiten-Inhalt: Ladeanzeigen (Skeleton) unter dem Heldenbild */
+.home { background: #fff; color: #000; padding: 96px 0 140px; }
 .home__inner { margin: 0 70px 0 137px; }
-.home h2 { margin: 0 0 40px; font-size: 48px; line-height: 1; font-weight: 700; letter-spacing: -.01em; }
-.home__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
-.home__grid li { display: flex; flex-direction: column; gap: 4px; }
-.home__grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin-bottom: 12px; }
-.home__grid strong { font-size: 22px; line-height: 1.2; font-weight: 700; }
-.home__grid span { font-size: 16px; font-weight: 500; }
-.home__grid em { font-style: normal; font-size: 14px; color: #555; }
-.home__visit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 96px; padding-top: 40px; border-top: 1px solid #000; }
-.home__visit h3 { margin: 0 0 12px; font-size: 24px; font-weight: 700; }
-.home__visit p { margin: 0; font-size: 17px; line-height: 1.6; }
-.home__note { margin: 48px 0 0; font-size: 13px; color: #777; }
+
+.sk {
+  border-radius: 6px;
+  background: #ececec linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 50%, rgba(255,255,255,0) 70%) no-repeat;
+  background-size: 200% 100%;
+  animation: skShimmer 1.6s ease-in-out infinite;
+}
+@keyframes skShimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+
+.sk-title { width: 420px; max-width: 70%; height: 44px; margin-bottom: 40px; }
+.sk-title.short { width: 300px; margin-top: 96px; }
+.sk-line { height: 20px; margin-top: 14px; }
+.sk-line.thin { height: 12px; margin-top: 12px; }
+.w30 { width: 30%; } .w40 { width: 40%; } .w50 { width: 50%; } .w60 { width: 60%; }
+.w70 { width: 70%; } .w80 { width: 80%; } .w90 { width: 90%; }
+
+.sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
+.sk-grid.four { grid-template-columns: repeat(4, 1fr); }
+.sk-img { aspect-ratio: 4 / 3; border-radius: 4px; margin-bottom: 4px; }
+
+.sk-feature { display: grid; grid-template-columns: 3fr 2fr; gap: 40px; align-items: center; margin-top: 96px; }
+.sk-wide { aspect-ratio: 16 / 9; border-radius: 4px; }
+.sk-btn { width: 168px; height: 40px; border-radius: 999px; margin-top: 28px; }
+
+.sk-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 96px; padding-top: 40px; border-top: 1px solid #ececec; }
+
+/* Leicht versetzter Schimmer, wirkt lebendiger */
+.sk-grid > :nth-child(2) .sk, .sk-cols > :nth-child(2) .sk { animation-delay: .12s; }
+.sk-grid > :nth-child(3) .sk, .sk-cols > :nth-child(3) .sk { animation-delay: .24s; }
+.sk-grid > :nth-child(4) .sk { animation-delay: .36s; }
 
 /* ---------- Header ---------- */
 .header {
@@ -346,7 +365,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .level--2 .row, .level--3 .row { font-size: 26px; }
   .page__inner { margin: 0 24px; }
   .home__inner { margin: 0 24px; }
-  .home__grid, .home__visit { grid-template-columns: 1fr; }
+  .sk-grid, .sk-grid.four, .sk-feature, .sk-cols { grid-template-columns: 1fr; }
   .page h1 { font-size: 42px; }
 }
 

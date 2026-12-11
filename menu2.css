@@ -6,7 +6,7 @@
   background: #000;
   transform: translateY(-100%);
   visibility: hidden;
-  transition: transform var(--slide) var(--ease-slide), visibility 0s var(--slide);
+  transition: transform var(--slide) var(--ease-slide-rev), visibility 0s var(--slide);
 }
 .is-open .m2 {
   transform: none;

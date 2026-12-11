@@ -1,12 +1,16 @@
 /* Menü 1: Der schwarze Hintergrund schiebt sich nicht herein, sondern blendet ein/aus.
-   Ease-in: erst langsam, dann schneller – in beide Richtungen. */
-:root { --fade: .7s; --ease-fade: cubic-bezier(.55, 0, .8, .25); }
+   Einblenden ease-in (erst langsam, dann schneller), Ausblenden exakt rückwärts. */
+:root {
+  --fade: .7s;
+  --ease-fade: cubic-bezier(.55, 0, .8, .25);     /* Einblenden: erst langsam, dann schneller */
+  --ease-fade-rev: cubic-bezier(.2, .75, .45, 1); /* Ausblenden: exakt rückwärts (erst schnell, dann langsam) */
+}
 
 .menu,
 .is-open .menu { transform: none; }
 .menu {
   opacity: 0;
-  transition: opacity var(--fade) var(--ease-fade), visibility 0s var(--fade);
+  transition: opacity var(--fade) var(--ease-fade-rev), visibility 0s var(--fade);
 }
 .is-open .menu {
   opacity: 1;
@@ -24,3 +28,5 @@
 }
 .hdr-anim .header--light { transition: opacity var(--fade) var(--ease-fade); }
 .hdr-anim .header::before { transition: opacity var(--fade) var(--ease-fade); }
+.hdr-anim:not(.is-open) .header--light { transition: opacity var(--fade) var(--ease-fade-rev); }
+.hdr-anim:not(.is-open) .header::before { transition: opacity var(--fade) var(--ease-fade-rev); }

@@ -122,6 +122,7 @@
   }
 
   function open() {
+    menuReverse.cancel(); root.classList.remove("is-closing");
     const cur = byPath.get(location.hash.slice(1));
     sel = cur ? ancestors(cur.children ? cur : cur.parent) : [];
     render(0);
@@ -132,13 +133,14 @@
   }
 
   function close(focusToggle = true) {
-    root.classList.remove("is-open");
+    if (!root.classList.contains("is-open") || menuReverse.isClosing()) return;
+    menuReverse.close(root, document.getElementById("menu")); // Abbau = Aufbau rückwärts
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Menü öffnen");
     if (focusToggle) toggle.focus();
   }
 
-  toggle.addEventListener("click", () => (root.classList.contains("is-open") ? close() : open()));
+  toggle.addEventListener("click", () => (root.classList.contains("is-open") && !menuReverse.isClosing() ? close() : open()));
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || !root.classList.contains("is-open")) return;
     if (sel.length) { sel.pop(); render(99); } else close();

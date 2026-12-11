@@ -151,6 +151,7 @@
   }
 
   function open() {
+    menuReverse.cancel(); root.classList.remove("is-closing");
     // Menü dort öffnen, wo man sich gerade befindet
     const cur = byPath.get(location.hash.slice(1));
     let target = cur && (cur.children ? cur : cur.parent);
@@ -164,13 +165,14 @@
   }
 
   function close(focusToggle = true) {
-    root.classList.remove("is-open");
+    if (!root.classList.contains("is-open") || menuReverse.isClosing()) return;
+    menuReverse.close(root, document.getElementById("menu")); // Abbau = Aufbau rückwärts
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Menü öffnen");
     if (focusToggle) toggle.focus();
   }
 
-  toggle.addEventListener("click", () => (root.classList.contains("is-open") ? close() : open()));
+  toggle.addEventListener("click", () => (root.classList.contains("is-open") && !menuReverse.isClosing() ? close() : open()));
 
   // Klick auf eine Ausstellung (Kachel/Streifen) im Menü: Menü schließen, Seite öffnen
   document.getElementById("menu").addEventListener("click", (e) => {

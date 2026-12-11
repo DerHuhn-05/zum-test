@@ -43,7 +43,7 @@ h1 {
 .options { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; }
 .option {
   display: flex; align-items: center; gap: 14px;
-  padding: 14px 18px 14px 14px; min-width: 420px;
+  padding: 14px 18px 14px 14px; width: min(520px, 100%);
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
   cursor: pointer;
   transition: border-color .2s var(--ease);

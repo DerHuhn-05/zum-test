@@ -10,6 +10,7 @@
   --ease-slide: cubic-bezier(.77, 0, .18, 1);   /* Ease-in-out für den Slide */
   --ease-slide-rev: cubic-bezier(.82, 0, .23, 1); /* dieselbe Kurve gespiegelt (Schließen = Öffnen rückwärts) */
   --slide: .55s;
+  --close: .32s;  /* Hintergrund beim Schließen: deutlich schneller als beim Öffnen */
 }
 
 html, body { margin: 0; }
@@ -107,8 +108,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .is-open .header--light { clip-path: inset(0 0 100% 0); }
 .hdr-anim .header--light { transition: clip-path .6s var(--ease-slide); }
 .hdr-anim .header::before { transition: opacity .6s var(--ease-slide); }
-.hdr-anim:not(.is-open) .header--light { transition: clip-path .6s var(--ease-slide-rev); }
-.hdr-anim:not(.is-open) .header::before { transition: opacity .6s var(--ease-slide-rev); }
+.hdr-anim:not(.is-open) .header--light { transition: clip-path var(--close) var(--ease-slide-rev); }
+.hdr-anim:not(.is-open) .header::before { transition: opacity var(--close) var(--ease-slide-rev); }
 
 .menu-toggle {
   position: relative; width: 40px; height: 40px;
@@ -168,7 +169,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   display: flex;
   transform: translateX(-100%);
   visibility: hidden;
-  transition: transform var(--slide) var(--ease-slide-rev), visibility 0s var(--slide);
+  transition: transform var(--close) var(--ease-slide-rev), visibility 0s var(--close);
 }
 .is-open .menu {
   transform: none;

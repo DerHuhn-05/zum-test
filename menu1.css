@@ -10,7 +10,7 @@
 .is-open .menu { transform: none; }
 .menu {
   opacity: 0;
-  transition: opacity var(--fade) var(--ease-fade-rev), visibility 0s var(--fade);
+  transition: opacity var(--close) var(--ease-fade-rev), visibility 0s var(--close);
 }
 .is-open .menu {
   opacity: 1;
@@ -28,5 +28,5 @@
 }
 .hdr-anim .header--light { transition: opacity var(--fade) var(--ease-fade); }
 .hdr-anim .header::before { transition: opacity var(--fade) var(--ease-fade); }
-.hdr-anim:not(.is-open) .header--light { transition: opacity var(--fade) var(--ease-fade-rev); }
-.hdr-anim:not(.is-open) .header::before { transition: opacity var(--fade) var(--ease-fade-rev); }
+.hdr-anim:not(.is-open) .header--light { transition: opacity var(--close) var(--ease-fade-rev); }
+.hdr-anim:not(.is-open) .header::before { transition: opacity var(--close) var(--ease-fade-rev); }

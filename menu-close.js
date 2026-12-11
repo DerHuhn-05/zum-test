@@ -1,12 +1,12 @@
 /* Schließen eines Menüs = Aufbau rückwärts (für alle drei Klickdummys)
    1. Jede Aufbau-Animation im Menü (Einträge, Kacheln, Streifen, Trennlinien) läuft
-      rückwärts – umgekehrte Staffelung, gespiegelte Kurve, etwas zügiger als beim Öffnen.
+      rückwärts – umgekehrte Staffelung, gespiegelte Kurve, deutlich schneller als beim Öffnen.
    2. Erst wenn alle Inhalte weg sind, folgt nach einer kurzen Pause der Hintergrund
       (Slide bzw. Aufhellen) – er räumt also als Letztes ab.
    Ablauf: menuReverse.close(root, menuEl) · menuReverse.cancel() beim erneuten Öffnen */
 window.menuReverse = (() => {
-  const RATE = 1.4;  // Abbau der Inhalte 1,4× so schnell wie der Aufbau
-  const GAP = 90;    // ms Pause zwischen „Inhalte weg“ und Start des Hintergrunds
+  const RATE = 3;    // Abbau der Inhalte 3× so schnell wie der Aufbau
+  const GAP = 20;    // ms Pause zwischen „Inhalte weg“ und Start des Hintergrunds
   let copies = [], timers = [];
 
   function cancel() {
@@ -40,7 +40,7 @@ window.menuReverse = (() => {
     // Hintergrund erst, wenn die Inhalte vollständig verschwunden sind
     const contentOut = Math.max(0, from - firstStart) / RATE;
     const start = info.length ? contentOut + GAP : 0;
-    const slide = parseFloat(getComputedStyle(menuEl).transitionDuration) * 1000 || 0;
+    const slide = parseFloat(getComputedStyle(root).getPropertyValue("--close")) * 1000 || 0; // Dauer Hintergrund beim Schließen
     root.classList.add("is-closing");
     timers.push(setTimeout(() => root.classList.remove("is-open"), start));
     timers.push(setTimeout(() => {

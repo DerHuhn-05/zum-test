@@ -133,13 +133,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .logo__long {
   display: block; overflow: hidden; max-height: 120px;
   opacity: var(--q, 1);
-  transition: max-height .4s var(--ease-slide), opacity .25s;
+  transition: max-height .4s var(--ease-slide); /* Opacity folgt direkt dem Scrollen, ohne Nachlauf */
 }
 .is-open .logo__long,
 .is-page .logo__long,
 .is-scrolled .logo__long { max-height: 0; opacity: 0; }
 /* Unteres „Karlsruhe“ löst sich mit dem langen Schriftzug auf (Startseite) */
-.logo__city { display: block; opacity: var(--q, 1); transition: opacity .25s; }
+.logo__city { display: block; opacity: var(--q, 1); }
+/* weich nur beim Öffnen/Schließen des Menüs */
+.hdr-anim .logo__long { transition: max-height .4s var(--ease-slide), opacity .25s; }
+.hdr-anim .logo__city { transition: opacity .25s; }
 .is-open .logo__city,
 .is-page .logo__city,
 .is-scrolled .logo__city,

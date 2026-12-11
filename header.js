@@ -26,7 +26,7 @@
 
   // Scrollfortschritt
   const MASK = 140;   // px Scrollweg, bis der weiße Header ganz da ist
-  const FADE = 50;    // px Scrollweg, bis der lange Schriftzug verschwunden ist (schnell, ohne Unschärfe)
+  const FADE = 30;    // px Scrollweg, bis der lange Schriftzug weg ist (direkt, ohne Nachlauf)
   const clamp = (v) => Math.min(1, Math.max(0, v));
   let ticking = false;
   function update() {

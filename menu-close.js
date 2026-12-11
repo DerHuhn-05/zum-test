@@ -1,10 +1,12 @@
 /* Schließen eines Menüs = Aufbau rückwärts (für alle drei Klickdummys)
-   - Jede Aufbau-Animation im Menü (Einträge, Kacheln, Streifen, Trennlinien) läuft
-     exakt rückwärts – mit umgekehrter Staffelung und gespiegelter Kurve.
-   - Der Hintergrund (Slide bzw. Abdunkeln) startet so, dass er genau dann fertig ist,
-     wann er beim Öffnen begonnen hat – also gespiegelt auf derselben Zeitachse.
-   Ablauf: menuReverse.close(root, menuEl, done) · menuReverse.cancel() beim erneuten Öffnen */
+   1. Jede Aufbau-Animation im Menü (Einträge, Kacheln, Streifen, Trennlinien) läuft
+      rückwärts – umgekehrte Staffelung, gespiegelte Kurve, etwas zügiger als beim Öffnen.
+   2. Erst wenn alle Inhalte weg sind, folgt nach einer kurzen Pause der Hintergrund
+      (Slide bzw. Aufhellen) – er räumt also als Letztes ab.
+   Ablauf: menuReverse.close(root, menuEl) · menuReverse.cancel() beim erneuten Öffnen */
 window.menuReverse = (() => {
+  const RATE = 1.4;  // Abbau der Inhalte 1,4× so schnell wie der Aufbau
+  const GAP = 90;    // ms Pause zwischen „Inhalte weg“ und Start des Hintergrunds
   let copies = [], timers = [];
 
   function cancel() {
@@ -12,31 +14,39 @@ window.menuReverse = (() => {
     copies.forEach((a) => a.cancel()); copies = [];
   }
 
-  function close(root, menuEl, done) {
+  function close(root, menuEl) {
     cancel();
     const anims = menuEl.getAnimations({ subtree: true }).filter((a) => a.animationName);
     const info = anims.map((a) => {
       const t = a.effect.getComputedTiming();
-      return { a, delay: t.delay, dur: t.duration, end: t.delay + t.activeDuration, now: a.currentTime ?? 0 };
+      return { a, delay: t.delay, dur: t.duration, end: t.delay + t.activeDuration };
     });
     const tMax = Math.max(0, ...info.map((x) => x.end));
-    // Kopie jeder Animation als Skript-Animation (bleibt bestehen, auch wenn die Klasse wegfällt)
-    // endDelay gleicht alle auf dasselbe Ende (tMax) an → beim Rückwärtslaufen kehrt sich die Staffelung um
-    info.forEach(({ a, delay, dur, end, now }) => {
+    const firstStart = info.length ? Math.min(...info.map((x) => x.delay)) : 0;
+    let from = 0;
+    // Kopie jeder Animation als Skript-Animation (bleibt bestehen, auch wenn die Klasse wegfällt).
+    // endDelay gleicht alle auf dasselbe Ende (tMax) an → rückwärts kehrt sich die Staffelung um.
+    info.forEach(({ a, delay, dur, end }) => {
       const copy = a.effect.target.animate(a.effect.getKeyframes(), {
         duration: dur, delay, endDelay: tMax - end, fill: "both", pseudoElement: a.effect.pseudoElement || undefined,
       });
-      copy.currentTime = a.playState === "finished" ? tMax : Math.min(now, tMax);
-      copy.reverse();
+      const at = a.playState === "finished" ? tMax : Math.min(a.currentTime ?? 0, tMax);
+      from = Math.max(from, at);
+      copy.currentTime = at;
+      copy.playbackRate = -RATE;
+      copy.play();
       copies.push(copy);
     });
-    // Hintergrund: Dauer der Einblendung lesen, rückwärts so starten, dass er bei tMax endet
+    // Hintergrund erst, wenn die Inhalte vollständig verschwunden sind
+    const contentOut = Math.max(0, from - firstStart) / RATE;
+    const start = info.length ? contentOut + GAP : 0;
     const slide = parseFloat(getComputedStyle(menuEl).transitionDuration) * 1000 || 0;
-    const start = Math.max(0, tMax - slide);
-    const total = Math.max(tMax, slide);
     root.classList.add("is-closing");
-    timers.push(setTimeout(() => { root.classList.remove("is-open"); done && done(); }, start));
-    timers.push(setTimeout(() => { root.classList.remove("is-closing"); copies.forEach((a) => a.cancel()); copies = []; }, total + 50));
+    timers.push(setTimeout(() => root.classList.remove("is-open"), start));
+    timers.push(setTimeout(() => {
+      root.classList.remove("is-closing");
+      copies.forEach((a) => a.cancel()); copies = [];
+    }, start + slide + 50));
   }
 
   return { close, cancel, isClosing: () => document.documentElement.classList.contains("is-closing") };

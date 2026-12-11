@@ -133,18 +133,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .logo__long {
   display: block; overflow: hidden; max-height: 120px;
   opacity: var(--q, 1);
-  filter: blur(calc((1 - var(--q, 1)) * 6px));
-  transition: max-height .4s var(--ease-slide), opacity .25s, filter .25s;
+  transition: max-height .4s var(--ease-slide), opacity .25s;
 }
 .is-open .logo__long,
 .is-page .logo__long,
 .is-scrolled .logo__long { max-height: 0; opacity: 0; }
 /* Unteres „Karlsruhe“ löst sich mit dem langen Schriftzug auf (Startseite) */
-.logo__city { display: block; opacity: var(--q, 1); filter: blur(calc((1 - var(--q, 1)) * 6px)); transition: opacity .25s, filter .25s; }
+.logo__city { display: block; opacity: var(--q, 1); transition: opacity .25s; }
 .is-open .logo__city,
 .is-page .logo__city,
 .is-scrolled .logo__city,
-.header--light .logo__city { opacity: 1; filter: none; }
+.header--light .logo__city { opacity: 1; }
 
 .meta {
   margin: 62px 0 0 auto;
@@ -206,15 +205,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .back:hover span { text-decoration: underline; text-underline-offset: 3px; }
 
 .level h2 { margin: 0; }
-.level h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.level h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* Überschrift sieht genauso aus wie der Eintrag in der Ebene davor */
 .level--2 h2 {
-  margin-top: 86px; margin-bottom: 30px;
-  font-size: 64px; font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: -.005em;
+  margin-top: 86px; margin-bottom: 41px;
+  font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -.005em;
 }
 .level--3 h2 {
-  margin-top: 94px; margin-bottom: 36px; margin-left: -2px;
-  font-size: 48px; font-weight: 500; line-height: 1.05; letter-spacing: -.01em;
-  hyphens: auto;
+  margin-top: 94px; margin-bottom: 41px;
+  font-size: 32px; line-height: 42px; font-weight: 600; letter-spacing: -.005em;
 }
 
 .level ul { list-style: none; margin: 0; padding: 0; }
@@ -263,7 +262,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Hover: Verlauf von unten + Titel und zweizeilige Unterzeile (nicht klickbar) */
 .tile::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.6) 40%, rgba(0,0,0,.2) 100%);
+  background: var(--tint, #000);  /* ganze Kachel wird eingefärbt */
   opacity: 0; transition: opacity .35s var(--ease);
 }
 .tile figcaption {
@@ -273,10 +272,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transition: opacity .35s var(--ease), transform .35s var(--ease);
 }
 .tile strong { font-size: 30px; line-height: 1.05; font-weight: 700; letter-spacing: -.01em; }
-.tile span { font-size: 14px; line-height: 1.4; font-weight: 500; }
+.tile span { font-size: 18px; line-height: 1.4; font-weight: 500; }
+.tile figcaption { color: var(--tint-fg, #fff); }
+.tile:hover::after { opacity: .92; }
+/* Farben je Kachel */
+.c1 { --tint: #FA00FF; }
+.c2 { --tint: #847059; }
+.c3 { --tint: #F0301E; }
+.c4 { --tint: #F1374A; }
+.c5 { --tint: #D4B4DA; --tint-fg: #000; }
 .c1 figcaption { left: 28px; bottom: 26px; }
 .c1 strong { font-size: 40px; }
-.tile:hover::after, .tile:hover figcaption { opacity: 1; }
+.tile:hover figcaption { opacity: 1; }
 .tile:hover figcaption { transform: none; }
 .tile:hover img { transform: scale(1.03); }
 .c1 { grid-column: 1 / 3; grid-row: 1 / 3; }
@@ -360,8 +367,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .back { left: 24px; top: 16px; }
   .level--1 ul { margin-top: 50px; }
   .level--1 .row { font-size: 34px; }
-  .level--2 h2 { margin-top: 60px; font-size: 46px; }
-  .level--3 h2 { margin-top: 60px; font-size: 36px; }
+  .level--2 h2 { margin-top: 60px; font-size: 34px; }
+  .level--3 h2 { margin-top: 60px; font-size: 26px; }
   .level--2 .row, .level--3 .row { font-size: 26px; }
   .page__inner { margin: 0 24px; }
   .home__inner { margin: 0 24px; }

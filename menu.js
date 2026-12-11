@@ -64,16 +64,17 @@
     .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
     .replace(/&/g, "und").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const byPath = new Map();
-  (function prep(list, parent) {
+  (function prep(list, parent, depth) {
     list.forEach((n) => {
+      if (depth >= 3) delete n.children; // Ebene 3 ist die letzte: keine Pfeile, keine weiteren Unterpunkte
       n.parent = parent;
       n.title = n.title || n.label;
       n.path = (parent ? parent.path : "") + "/" + slugify(n.title);
       n.img = n.img || (parent && parent.img) || 1;
       byPath.set(n.path, n);
-      if (n.children) prep(n.children, n);
+      if (n.children) prep(n.children, n, depth + 1);
     });
-  })(MENU, null);
+  })(MENU, null, 1);
   const ancestors = (n) => { const a = []; while (n) { a.unshift(n); n = n.parent; } return a; };
 
   /* ---------- DOM ---------- */

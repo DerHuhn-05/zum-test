@@ -8,7 +8,8 @@
 .level { padding: 0 199px 120px 56px; }
 .level--2 .row, .level--3 .row { font-size: 26px; line-height: 36px; }
 .level .row__link { max-width: calc(100% - 32px); }
-.level--3 h2 { font-size: 40px; }
+.level--2 h2 { font-size: 44px; line-height: 50px; font-weight: 700; }
+.level--3 h2 { font-size: 26px; line-height: 36px; font-weight: 600; }
 .level--2 li + li { margin-top: 40px; }
 
 .level--1 ul { margin-top: 62px; }
@@ -74,6 +75,7 @@
 .panel__strip {
   position: absolute; inset: 0;
   background: linear-gradient(to bottom in oklch, var(--c1), var(--c2));
+  color: var(--fg, #fff);
   transition: opacity .35s var(--ease);
 }
 .panel.is-active .panel__strip { opacity: 0; pointer-events: none; transition-delay: .1s; }
@@ -89,12 +91,13 @@
 .panel__vert strong { font-weight: 700; }
 .panel__plus {
   position: absolute; right: 16px; bottom: 22px; width: 16px; height: 16px;
-  fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
   transition: transform .25s var(--ease);
 }
 .panel:hover .panel__plus { transform: rotate(90deg); }
 
 .panel__num {
+  color: #fff;
   position: absolute; z-index: 1; left: 20px; top: 18px;
   font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: .01em;
   pointer-events: none;
@@ -111,3 +114,6 @@
 @media (max-width: 1100px) {
   .acc { display: none; }
 }
+
+/* Helle Streifen: dunkle Nummer (im geöffneten Zustand liegt sie auf dem Bild → weiß) */
+.panel:not(.is-active) .panel__num { color: var(--num, #fff); transition: color .2s .2s; }

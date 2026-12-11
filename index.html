@@ -6,49 +6,107 @@
 <title>Klickdummys – Menü-Varianten</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="chooser.css">
 </head>
 <body>
 <main class="chooser">
-  <header>
-    <p class="kicker">Klickdummys</p>
+  <header class="intro">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+      Klickdummys
+    </span>
     <h1>Menü-Varianten</h1>
-    <p class="intro">Wähle eine Variante, um den jeweiligen Klickdummy zu öffnen.</p>
+    <p>Drei Ansätze für die Hauptnavigation. Wähle eine Variante, um den Klickdummy zu öffnen. Über den Button unten rechts kommst du jederzeit hierher zurück.</p>
   </header>
 
   <ul class="cards">
     <li>
       <a class="card" href="menu-1.html">
-        <img src="Bilder/collage-1.jpg" alt="">
-        <span class="card__body">
-          <span class="card__num">01</span>
-          <strong>Menü 1</strong>
-          <span class="card__text">Mehrstufiges Overlay mit Bildcollage</span>
+        <span class="card__icon">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="5" y="9" width="38" height="30" rx="4"/>
+            <path d="M18 9v30" />
+            <path d="M10 17h4M10 22h4M10 27h4" />
+            <rect x="22" y="14" width="9" height="11" rx="1.5"/>
+            <rect x="33" y="14" width="5" height="11" rx="1.5"/>
+            <rect x="22" y="28" width="16" height="6" rx="1.5"/>
+          </svg>
         </span>
+        <span class="card__num">Menü 1</span>
+        <strong>Overlay mit Bildcollage</strong>
+        <span class="card__text">Schiebt sich von links herein. Die Ebenen öffnen sich nacheinander mit „zurück“, rechts steht eine Bildcollage mit Hover.</span>
+        <span class="tags">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 6l6 6-6 6"/></svg>von links</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Ebenen</span>
+        </span>
+        <span class="card__go">Öffnen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
       </a>
     </li>
     <li>
       <a class="card" href="menu-2.html">
-        <img src="Bilder/collage-3.jpg" alt="">
-        <span class="card__body">
-          <span class="card__num">02</span>
-          <strong>Menü 2</strong>
-          <span class="card__text">Spaltenmenü, schiebt sich von oben herein</span>
+        <span class="card__icon">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="5" y="9" width="38" height="30" rx="4"/>
+            <path d="M18 15v18M30 15v18"/>
+            <path d="M10 16h4M10 21h4M10 26h4" />
+            <path d="M22 16h4M22 21h4M22 26h4" />
+            <path d="M34 16h4M34 21h4" />
+          </svg>
         </span>
+        <span class="card__num">Menü 2</span>
+        <strong>Spaltenmenü</strong>
+        <span class="card__text">Schiebt sich von oben herein. Jede Ebene klappt als neue Spalte rechts daneben auf, der gewählte Pfad bleibt sichtbar.</span>
+        <span class="tags">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg>von oben</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16"/></svg>Spalten</span>
+        </span>
+        <span class="card__go">Öffnen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
       </a>
     </li>
     <li>
       <a class="card" href="menu-3.html">
-        <img src="Bilder/collage-5.jpg" alt="">
-        <span class="card__body">
-          <span class="card__num">03</span>
-          <strong>Menü 3</strong>
-          <span class="card__text">Menü mit Ausstellungs-Akkordeon</span>
+        <span class="card__icon">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="5" y="9" width="38" height="30" rx="4"/>
+            <path d="M10 16h6M10 21h6M10 26h6" />
+            <rect x="21" y="14" width="9" height="20" rx="1.5"/>
+            <path d="M33 14v20M36.5 14v20M40 14v20"/>
+          </svg>
         </span>
+        <span class="card__num">Menü 3</span>
+        <strong>Menü mit Ausstellungen</strong>
+        <span class="card__text">Navigation wie in Menü 1, daneben aktuelle Ausstellungen als Akkordeon. Beim Hover zieht sich ein Streifen auf und zeigt das Bild.</span>
+        <span class="tags">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 6l6 6-6 6"/></svg>von links</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="7" height="14" rx="1"/><path d="M15 5v14M19 5v14"/></svg>Akkordeon</span>
+        </span>
+        <span class="card__go">Öffnen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
       </a>
     </li>
   </ul>
+
+  <section class="howto" aria-labelledby="howto-h">
+    <h2 id="howto-h">So funktionieren die Klickdummys</h2>
+    <ul>
+      <li>
+        <span class="howto__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></span>
+        <span><strong>Menü öffnen</strong>Mit dem Burger-Icon oben links.</span>
+      </li>
+      <li>
+        <span class="howto__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12M12 6v12"/></svg></span>
+        <span><strong>Klick auf den Text</strong>Öffnet die Seite des Eintrags.</span>
+      </li>
+      <li>
+        <span class="howto__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+        <span><strong>Klick auf den Pfeil</strong>Öffnet die nächste Menüebene.</span>
+      </li>
+      <li>
+        <span class="howto__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5h8M6 19h8M14 5l-4 14"/></svg></span>
+        <span><strong>Kursive Einträge</strong>Ausgedachte Platzhalter.</span>
+      </li>
+    </ul>
+  </section>
 </main>
 </body>
 </html>

@@ -295,3 +295,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .page__inner { margin: 0 24px; }
   .page h1 { font-size: 42px; }
 }
+
+/* ---------- Prototyp: Button zurück zur Auswahlseite ---------- */
+.proto-home {
+  position: fixed; z-index: 100; right: 16px; bottom: 16px;
+  display: flex; align-items: center; gap: 0;
+  height: 44px; padding: 0 11px;
+  border-radius: 999px;
+  background: #f5f4ee; color: #1f1e1d;
+  box-shadow: 0 2px 10px rgba(0,0,0,.35);
+  font-size: 14px; font-weight: 600; white-space: nowrap;
+  transition: gap .3s var(--ease), padding .3s var(--ease);
+}
+.proto-home svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.proto-home span { max-width: 0; overflow: hidden; opacity: 0; transition: max-width .3s var(--ease), opacity .2s; }
+.proto-home:hover, .proto-home:focus-visible { gap: 8px; padding: 0 16px 0 12px; }
+.proto-home:hover span, .proto-home:focus-visible span { max-width: 140px; opacity: 1; }

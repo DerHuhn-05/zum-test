@@ -123,8 +123,7 @@
 
   function open() {
     menuReverse.cancel(); root.classList.remove("is-closing");
-    const cur = byPath.get(location.hash.slice(1));
-    sel = cur ? ancestors(cur.children ? cur : cur.parent) : [];
+    sel = []; // immer im Startzustand öffnen (nur erste Spalte), kein zuvor geöffneter Pfad
     render(0);
     root.classList.add("is-open");
     toggle.setAttribute("aria-expanded", "true");

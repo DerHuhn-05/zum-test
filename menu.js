@@ -152,11 +152,7 @@
 
   function open() {
     menuReverse.cancel(); root.classList.remove("is-closing");
-    // Menü dort öffnen, wo man sich gerade befindet
-    const cur = byPath.get(location.hash.slice(1));
-    let target = cur && (cur.children ? cur : cur.parent);
-    while (target && !target.children) target = target.parent; // z. B. Ausstellungsseiten
-    stack = target ? ancestors(target) : [];
+    stack = []; // immer im Startzustand öffnen (oberste Ebene), kein zuvor geöffneter Pfad
     renderLevel("open");
     root.classList.add("is-open");
     toggle.setAttribute("aria-expanded", "true");

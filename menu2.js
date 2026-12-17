@@ -3,8 +3,8 @@
      Menü 2 – Spaltenmenü, schiebt sich von oben herein
      - Einträge aus dem Entwurf: normale Schrift
      - Struktur in menu-data.js (keine ausgedachten Platzhalter mehr)
-     - Klick auf den Text → Seite des Eintrags
-     - Klick auf Fläche/Pfeil → nächste Spalte
+     - Eintrag mit Unterpunkten: Text + Pfeil = ein Klickziel → nächste Spalte
+     - Eintrag ohne Unterpunkte: Link zur Seite; jede Unterspalte beginnt mit „Übersicht“
      ------------------------------------------------------------------ */
   const MENU = window.zkmMenu(); // Struktur aus menu-data.js (gemeinsam für alle drei Menüs)
 
@@ -38,22 +38,26 @@
   /* ---------- Spaltenmenü ---------- */
   let sel = []; // gewählte Knoten je Spalte
 
-  function column(items, depth, animate) {
+  // Einträge mit Unterpunkten: Text + Pfeil sind EIN Klickziel und öffnen die nächste Spalte.
+  // Jede Unterspalte beginnt mit „Übersicht“ (Link zur Seite des gewählten Punkts, ohne Pfeil).
+  function column(items, depth, animate, parent) {
     const col = document.createElement("div");
     col.className = `col col--${depth}${animate ? " is-new" : ""}`;
     const active = sel[depth];
-    col.innerHTML = "<ul>" + items.map((it, k) => {
-      const cls = ["row"];
-      if (it.ph) cls.push("ph");
-      if (active && active !== it) cls.push("is-dim");
-      if (active === it) cls.push("is-active");
-      return `<li class="${cls.join(" ")}" style="--i:${k}">`
-        + `<a class="row__link" href="#${it.path}"><span>${esc(it.label)}</span></a>`
-        + (it.children ? `<button class="row__expand" type="button" data-k="${k}" aria-expanded="${active === it}" aria-label="${esc(it.label)} aufklappen">${ARROW}</button>` : "")
+    const dim = (it) => (active && active !== it ? " is-dim" : "") + (active === it ? " is-active" : "");
+    let i = 0;
+    let html = "<ul>";
+    if (parent) html += `<li class="row${active ? " is-dim" : ""}" style="--i:${i++}"><a class="row__link" href="#${parent.path}"><span>Übersicht</span></a></li>`;
+    items.forEach((it, k) => {
+      html += `<li class="row${dim(it)}" style="--i:${i++}">`
+        + (it.children
+          ? `<button class="row__open" type="button" data-k="${k}" aria-expanded="${active === it}"><span>${esc(it.label)}</span>${ARROW}</button>`
+          : `<a class="row__link" href="#${it.path}"><span>${esc(it.label)}</span></a>`)
         + "</li>";
-    }).join("") + "</ul>";
+    });
+    col.innerHTML = html + "</ul>";
 
-    col.querySelectorAll(".row__expand").forEach((b) => b.addEventListener("click", () => {
+    col.querySelectorAll(".row__open").forEach((b) => b.addEventListener("click", () => {
       const it = items[+b.dataset.k];
       const wasOpen = sel[depth] === it;
       sel = sel.slice(0, depth);
@@ -67,7 +71,7 @@
   // fromDepth: ab welcher Spalte neu animiert wird
   function render(fromDepth = 0) {
     const list = [column(MENU, 0, fromDepth === 0)];
-    sel.forEach((n, d) => { if (n && n.children) list.push(column(n.children, d + 1, d + 1 >= fromDepth)); });
+    sel.forEach((n, d) => { if (n && n.children) list.push(column(n.children, d + 1, d + 1 >= fromDepth, n)); });
     cols.replaceChildren(...list);
   }
 

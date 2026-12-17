@@ -72,6 +72,25 @@
 .m2 .row__expand:focus-visible svg { transform: translateX(6px); }
 .m2 .row.is-active .row__expand svg { transform: translateX(4px); }
 
+/* Text + Pfeil als ein Element: ganze Zeile öffnet die nächste Spalte, Unterstreichung auch beim Hover auf den Pfeil */
+.m2 .row__open {
+  flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  text-align: left; font-weight: inherit; letter-spacing: inherit; line-height: inherit;
+}
+.m2 .row__open span { flex: 0 1 auto; }
+.m2 .row__open svg {
+  flex: none; width: 20px; height: 20px;
+  fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .2s var(--ease);
+}
+.m2 .col--0 .row__open svg { width: 32px; height: 32px; stroke-width: 2.6; }
+.m2 .row__open:hover span,
+.m2 .row__open:focus-visible span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.m2 .col--0 .row__open:hover span { text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.m2 .row__open:hover svg,
+.m2 .row__open:focus-visible svg { transform: translateX(6px); }
+.m2 .row.is-active .row__open svg { transform: translateX(4px); }
+
 /* Nicht gewählte Einträge werden grau, beim Hover wieder weiß */
 .m2 .row.is-dim { color: #777; }
 .m2 .row.is-dim:hover { color: #fff; }

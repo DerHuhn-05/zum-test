@@ -215,11 +215,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .level h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 /* Überschrift sieht genauso aus wie der Eintrag in der Ebene davor */
 .level--2 h2 {
-  margin-top: 86px; margin-bottom: 41px;
+  margin-top: 66px; margin-bottom: 30px;
   font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -.005em;
 }
 .level--3 h2 {
-  margin-top: 94px; margin-bottom: 41px;
+  margin-top: 66px; margin-bottom: 30px;
   font-size: 32px; line-height: 42px; font-weight: 600; letter-spacing: -.005em;
 }
 
@@ -258,10 +258,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .level--1 li + li { margin-top: 44px; }
 .level--1 .row { font-size: 44px; line-height: 50px; }
 
-.level--2 li + li { margin-top: 41px; }
-.level--2 .row { font-size: 32px; line-height: 42px; }
+.level--2 li + li { margin-top: 16px; } /* kompakter: lange Listen (bis 10 Punkte) passen auf den Bildschirm */
+.level--2 .row { font-size: 32px; line-height: 38px; }
 
-.level--3 li + li { margin-top: 38px; }
+.level--3 li + li { margin-top: 20px; }
 .level--3 .row { font-size: 30px; line-height: 46px; }
 .level--3 .row__link { max-width: 270px; }
 

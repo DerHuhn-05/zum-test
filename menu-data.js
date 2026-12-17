@@ -1,0 +1,83 @@
+/* Menüstruktur für alle drei Klickdummys (nach den Screenshots der Unterpunkte).
+   Keine ausgedachten Platzhalter mehr: alle Einträge stammen aus dem Entwurf.
+   Seiten ohne eigenen Text bekommen automatisch einen Platzhaltertext.
+   Menü 1 setzt in jeder Unterebene zusätzlich „Übersicht“ an den Anfang (menu.js). */
+window.zkmMenu = () => {
+  const items = (...labels) => labels.map((label) => ({ label }));
+  return [
+    { label: "Besuch", img: 1,
+      lead: "Alles, was Sie für Ihren Besuch im ZKM wissen müssen – von Öffnungszeiten über Anfahrt bis zu Eintrittspreisen.",
+      body: [
+        "Das ZKM lädt Sie ein, Kunst und Medien in all ihren Facetten zu erleben. Auf den folgenden Seiten finden Sie praktische Informationen, die Ihnen die Planung Ihres Aufenthalts erleichtern.",
+        "Ob Sie zum ersten Mal kommen oder regelmäßig vorbeischauen: Wählen Sie unten einen Bereich, um mehr zu erfahren.",
+      ],
+      children: [
+        { label: "Öffnungszeiten",
+          lead: "Wann das ZKM für Sie geöffnet ist – regulär und zu besonderen Anlässen.",
+          body: ["Das ZKM hat an den meisten Tagen der Woche geöffnet. An Feiertagen und zu besonderen Veranstaltungen gelten abweichende Zeiten. Bitte informieren Sie sich vor Ihrem Besuch."],
+          facts: [["Mo – Di", "geschlossen"], ["Mi – Fr", "10 – 18 Uhr"], ["Sa – So", "11 – 18 Uhr"]],
+          children: [
+            { label: "Regelzeiten",
+              lead: "Die regulären Öffnungszeiten für Ausstellungen, Mediathek, Shop und Café.",
+              body: ["Die Regelzeiten gelten das ganze Jahr über, sofern keine Sonderöffnungszeiten angekündigt sind. Einlass ist bis 30 Minuten vor Schließung."],
+              facts: [["Mo – Di", "geschlossen"], ["Mi – Fr", "10 – 18 Uhr"], ["Sa – So", "11 – 18 Uhr"]] },
+            { label: "Sonderöffnungs\u00ADzeiten", title: "Sonderöffnungszeiten",
+              lead: "Abweichende Öffnungszeiten an Feiertagen, bei Veranstaltungen und zu Schließtagen.",
+              body: ["An gesetzlichen Feiertagen und zu besonderen Anlässen kann das ZKM länger, kürzer oder gar nicht geöffnet sein. Die aktuellen Termine finden Sie hier."],
+              facts: [["24.12.", "geschlossen"], ["25. – 26.12.", "11 – 18 Uhr"], ["31.12.", "11 – 15 Uhr"], ["01.01.", "13 – 18 Uhr"]] },
+          ] },
+        { label: "Eintrittspreise", children: items("Jahreskarten", "Museums-Pass"),
+          lead: "Preise für Einzeltickets, Ermäßigungen und Jahreskarten.",
+          body: ["Mit einem Ticket erhalten Sie Zugang zu allen aktuellen Ausstellungen des Tages. Ermäßigungen gelten unter anderem für Studierende und Schüler*innen."],
+          facts: [["Regulär", "12 €"], ["Ermäßigt", "8 €"], ["Unter 18 Jahren", "frei"]] },
+        { label: "Anfahrt und Parken",
+          lead: "So kommen Sie zum ZKM – mit öffentlichen Verkehrsmitteln, dem Rad oder dem Auto.",
+          body: ["Das ZKM ist gut mit Bus und Bahn erreichbar. Für Besucher*innen mit dem Auto stehen Parkmöglichkeiten in der Nähe zur Verfügung."] },
+        { label: "Vor Ort", children: items("Gastronomie", "ZKM Shop", "Bibliothek", "Medialounge"),
+          lead: "Service im Haus: Gastronomie, Shop, Bibliothek und Medialounge.",
+          body: ["Nehmen Sie sich Zeit für eine Pause in der Gastronomie, stöbern Sie im ZKM Shop oder vertiefen Sie sich in Bibliothek und Medialounge."] },
+        { label: "Barrierefreiheit", children: items("Barrierefreie Wegführung", "Leichte Sprache", "Gebärdensprache"),
+          lead: "Informationen zu barrierefreien Zugängen, Angeboten und Hilfsmitteln.",
+          body: ["Das ZKM möchte für alle Menschen zugänglich sein. Hier finden Sie Informationen zu Wegen, Aufzügen und Angeboten in Leichter Sprache und Gebärdensprache."] },
+      ] },
+    { label: "Programm", img: 3,
+      lead: "Ausstellungen, Veranstaltungen und Führungen im ZKM.",
+      body: ["Das Programm des ZKM umfasst Ausstellungen, Konzerte, Vorträge, Workshops und Festivals an der Schnittstelle von Kunst, Wissenschaft und Technologie."],
+      children: [
+        { label: "Ausstellungen", children: items("ZKM international") },
+        { label: "Veranstaltungen" },
+        { label: "Führungen & Workshops", children: items("Führungen & Workshops buchen", "Kindergarten", "Schule") },
+        { label: "Mit Kindern ins ZKM" },
+        { label: "USEUM" },
+        { label: "Kalender" },
+        { label: "Digitales Angebot" },
+      ] },
+    { label: "Research", img: 2,
+      lead: "Sammlung, Archive, Forschung und Publikationen des ZKM.",
+      body: ["Das ZKM forscht zu Medienkunst, digitaler Kultur und ihrer Bewahrung. Hier finden Sie Sammlung und Archive, künstlerische Forschung, Publikationen und aktuelle Projekte."],
+      children: [
+        { label: "Sammlung & Archive", children: items("Sammlung", "Archive") },
+        { label: "Künstlerische Forschung", children: items("Humans-in-Residence", "Open Calls") },
+        { label: "Bibliothek" },
+        { label: "Publikationen" },
+        { label: "Video & Audio" },
+        { label: "Bildung & Vermittlung" },
+        { label: "Aktuelle Projekte" },
+        { label: "Schwerpunkte" },
+      ] },
+    { label: "ZKM", img: 4,
+      lead: "Das Zentrum für Kunst und Medien Karlsruhe.",
+      body: ["Erfahren Sie mehr über die Mission, die Menschen und die Arbeit hinter dem ZKM."],
+      children: [
+        { label: "Mission", children: items("Entstehung & Philosophie", "Organisation") },
+        { label: "Team" },
+        { label: "Kontakte" },
+        { label: "Jobs" },
+        { label: "Open Calls" },
+        { label: "Ausschreibungen" },
+        { label: "Presse" },
+        { label: "Standort & Vermietung" },
+        { label: "Fördern", children: items("Partner & Sponsoren", "Fördergesellschaft") },
+      ] },
+  ];
+};

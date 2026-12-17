@@ -10,7 +10,8 @@
 .level .row__link { max-width: calc(100% - 32px); }
 .level--2 h2 { font-size: 44px; line-height: 50px; font-weight: 700; }
 .level--3 h2 { font-size: 26px; line-height: 36px; font-weight: 600; }
-.level--2 li + li { margin-top: 40px; }
+.level--2 li + li,
+.level--3 li + li { margin-top: 18px; } /* kompakter für lange Listen */
 
 .level--1 ul { margin-top: 62px; }
 .level--1 li + li { margin-top: 26px; }
@@ -18,8 +19,8 @@
 .level--1 .row__link { max-width: none; }
 
 .back { left: 56px; top: 24px; }
-.level--2 h2 { margin-top: 78px; }
-.level--3 h2 { margin-top: 84px; }
+.level--2 h2 { margin-top: 56px; margin-bottom: 28px; }
+.level--3 h2 { margin-top: 60px; margin-bottom: 28px; }
 
 /* ---------- Akkordeon ---------- */
 .acc {

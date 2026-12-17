@@ -2,68 +2,16 @@
   /* ------------------------------------------------------------------
      Menüstruktur
      - Einträge aus dem Entwurf: normale Schrift
-     - ausgedachte Platzhalter: ph: true  → kursiv
+     - Struktur in menu-data.js (keine ausgedachten Platzhalter mehr)
      - Menü 3: Klick auf den Text → Seite des Eintrags, Klick auf Fläche/Pfeil → Untermenü
      - Menü 1: Text und Pfeil zusammen → Untermenü; jede Unterebene hat eine „Übersicht“
      ------------------------------------------------------------------ */
-  const ph = (...labels) => labels.map((label) => ({ label, ph: true }));
-
-  const MENU = [
-    { label: "Besuch", img: 1,
-      lead: "Alles, was Sie für Ihren Besuch im ZKM wissen müssen – von Öffnungszeiten über Anfahrt bis zu Eintrittspreisen.",
-      body: [
-        "Das ZKM lädt Sie ein, Kunst und Medien in all ihren Facetten zu erleben. Auf den folgenden Seiten finden Sie praktische Informationen, die Ihnen die Planung Ihres Aufenthalts erleichtern.",
-        "Ob Sie zum ersten Mal kommen oder regelmäßig vorbeischauen: Wählen Sie unten einen Bereich, um mehr zu erfahren.",
-      ],
-      children: [
-        { label: "Übersicht", children: ph("Highlights", "Aktuelle Ausstellungen", "Rundgang", "Tipps für Ihren Besuch"),
-          lead: "Ein schneller Überblick über das, was Sie im ZKM erwartet.",
-          body: ["Hier finden Sie die wichtigsten Informationen auf einen Blick: aktuelle Ausstellungen, Highlights im Haus und Empfehlungen für einen gelungenen Rundgang."] },
-        { label: "Öffnungszeiten",
-          lead: "Wann das ZKM für Sie geöffnet ist – regulär und zu besonderen Anlässen.",
-          body: ["Das ZKM hat an den meisten Tagen der Woche geöffnet. An Feiertagen und zu besonderen Veranstaltungen gelten abweichende Zeiten. Bitte informieren Sie sich vor Ihrem Besuch."],
-          facts: [["Mo – Di", "geschlossen"], ["Mi – Fr", "10 – 18 Uhr"], ["Sa – So", "11 – 18 Uhr"]],
-          children: [
-            { label: "Regelzeiten", children: ph("Museum", "Mediathek", "Shop", "Café"),
-              lead: "Die regulären Öffnungszeiten für Ausstellungen, Mediathek, Shop und Café.",
-              body: ["Die Regelzeiten gelten das ganze Jahr über, sofern keine Sonderöffnungszeiten angekündigt sind. Einlass ist bis 30 Minuten vor Schließung."],
-              facts: [["Mo – Di", "geschlossen"], ["Mi – Fr", "10 – 18 Uhr"], ["Sa – So", "11 – 18 Uhr"]] },
-            { label: "Sonderöffnungs­zeiten", title: "Sonderöffnungszeiten",
-              children: ph("Feiertage", "Lange Nacht der Museen", "Schließtage"),
-              lead: "Abweichende Öffnungszeiten an Feiertagen, bei Veranstaltungen und zu Schließtagen.",
-              body: ["An gesetzlichen Feiertagen und zu besonderen Anlässen kann das ZKM länger, kürzer oder gar nicht geöffnet sein. Die aktuellen Termine finden Sie hier."],
-              facts: [["24.12.", "geschlossen"], ["25. – 26.12.", "11 – 18 Uhr"], ["31.12.", "11 – 15 Uhr"], ["01.01.", "13 – 18 Uhr"]] },
-          ] },
-        { label: "Anfahrt und Parken", children: ph("Mit Bus und Bahn", "Mit dem Auto", "Mit dem Fahrrad", "Parkhaus"),
-          lead: "So kommen Sie zum ZKM – mit öffentlichen Verkehrsmitteln, dem Rad oder dem Auto.",
-          body: ["Das ZKM ist gut mit Bus und Bahn erreichbar. Für Besucher*innen mit dem Auto stehen Parkmöglichkeiten in der Nähe zur Verfügung."] },
-        { label: "Eintrittspreise", children: ph("Tickets", "Ermäßigungen", "Jahreskarte", "Gruppen"),
-          lead: "Preise für Einzeltickets, Ermäßigungen, Gruppen und Jahreskarten.",
-          body: ["Mit einem Ticket erhalten Sie Zugang zu allen aktuellen Ausstellungen des Tages. Ermäßigungen gelten unter anderem für Studierende und Schüler*innen."],
-          facts: [["Regulär", "12 €"], ["Ermäßigt", "8 €"], ["Unter 18 Jahren", "frei"]] },
-        { label: "Vor Ort", children: ph("Café & Restaurant", "Shop", "Garderobe", "Hausordnung"),
-          lead: "Service im Haus: Gastronomie, Shop, Garderobe und Hausordnung.",
-          body: ["Nehmen Sie sich Zeit für eine Pause im Café, stöbern Sie im Shop oder lassen Sie Ihr Gepäck an der Garderobe."] },
-        { label: "Barrierefrei", children: ph("Zugang & Wege", "Leichte Sprache", "Gebärdensprache", "Inklusive Führungen"),
-          lead: "Informationen zu barrierefreien Zugängen, Angeboten und Hilfsmitteln.",
-          body: ["Das ZKM möchte für alle Menschen zugänglich sein. Hier finden Sie Informationen zu Wegen, Aufzügen und Angeboten in Leichter Sprache und Gebärdensprache."] },
-      ] },
-    { label: "Programm", img: 3, children: ph("Ausstellungen", "Veranstaltungen", "Führungen", "Kalender"),
-      lead: "Ausstellungen, Veranstaltungen und Führungen im ZKM.",
-      body: ["Das Programm des ZKM umfasst Ausstellungen, Konzerte, Vorträge, Workshops und Festivals an der Schnittstelle von Kunst, Wissenschaft und Technologie."] },
-    { label: "Research", img: 2, children: ph("Projekte", "Archive", "Publikationen"),
-      lead: "Forschung, Archive und Publikationen des ZKM.",
-      body: ["Das ZKM forscht zu Medienkunst, digitaler Kultur und ihrer Bewahrung. Hier finden Sie laufende Projekte, Archive und Veröffentlichungen."] },
-    { label: "ZKM", img: 4, children: ph("Über uns", "Team", "Kontakt", "Jobs"),
-      lead: "Das Zentrum für Kunst und Medien Karlsruhe.",
-      body: ["Erfahren Sie mehr über die Geschichte, die Menschen und die Arbeit hinter dem ZKM."] },
-  ];
+  const MENU = window.zkmMenu(); // Struktur aus menu-data.js (gemeinsam für alle drei Menüs)
 
   /* Menü 1: Text und Pfeil sind ein gemeinsames Klickziel (öffnet die Unterpunkte),
      die Überschrift einer Unterebene ist nur Text, und jede Unterebene beginnt mit
      „Übersicht“ (Link zur Seite des Oberpunkts, ohne Pfeil). Menü 3 bleibt wie bisher. */
   const JOINED = document.documentElement.dataset.menu === "1";
-  if (JOINED) MENU[0].children = MENU[0].children.filter((n) => n.label !== "Übersicht"); // ersetzt durch die automatische Übersicht
 
   /* ---------- Baum vorbereiten: Slugs, Pfade, Eltern ---------- */
   const slugify = (s) => s.toLowerCase().replace(/­/g, "")

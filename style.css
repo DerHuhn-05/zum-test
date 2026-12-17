@@ -242,6 +242,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .row__expand svg { width: 18px; height: 32px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
 .row__expand:hover svg, .row__expand:focus-visible svg { transform: translateX(6px); }
 .row.ph { font-weight: 500; }
+/* Menü 1: Text + Pfeil als ein Klickziel (öffnet die Unterpunkte) */
+.row__open {
+  flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  text-align: left; font-weight: inherit; letter-spacing: inherit; line-height: inherit;
+}
+.row__open span { flex: 0 1 auto; }
+.row__open svg { flex: none; width: 18px; height: 32px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+.row__open:hover span,
+.row__open:focus-visible span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.row__open:hover svg,
+.row__open:focus-visible svg { transform: translateX(6px); }
 
 .level--1 ul { margin-top: 103px; }
 .level--1 li + li { margin-top: 44px; }

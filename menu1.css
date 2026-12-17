@@ -19,7 +19,6 @@
 
 /* Inhalte erst zeigen, wenn es schon dunkel ist */
 .level.is-open { --delay: .45s; }
-.is-open .collage .tile { animation-delay: calc(.42s + var(--n) * 60ms); }
 
 /* Gescrollter weißer Header: blendet mit derselben Kurve aus statt zu wischen */
 .is-open .header--light {

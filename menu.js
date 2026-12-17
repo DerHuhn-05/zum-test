@@ -3,8 +3,8 @@
      Menüstruktur
      - Einträge aus dem Entwurf: normale Schrift
      - ausgedachte Platzhalter: ph: true  → kursiv
-     - Klick auf den Text  → Seite des Eintrags (Platzhalterseite)
-     - Klick auf Fläche/Pfeil → Untermenü
+     - Menü 3: Klick auf den Text → Seite des Eintrags, Klick auf Fläche/Pfeil → Untermenü
+     - Menü 1: Text und Pfeil zusammen → Untermenü; jede Unterebene hat eine „Übersicht“
      ------------------------------------------------------------------ */
   const ph = (...labels) => labels.map((label) => ({ label, ph: true }));
 
@@ -58,6 +58,12 @@
       lead: "Das Zentrum für Kunst und Medien Karlsruhe.",
       body: ["Erfahren Sie mehr über die Geschichte, die Menschen und die Arbeit hinter dem ZKM."] },
   ];
+
+  /* Menü 1: Text und Pfeil sind ein gemeinsames Klickziel (öffnet die Unterpunkte),
+     die Überschrift einer Unterebene ist nur Text, und jede Unterebene beginnt mit
+     „Übersicht“ (Link zur Seite des Oberpunkts, ohne Pfeil). Menü 3 bleibt wie bisher. */
+  const JOINED = document.documentElement.dataset.menu === "1";
+  if (JOINED) MENU[0].children = MENU[0].children.filter((n) => n.label !== "Übersicht"); // ersetzt durch die automatische Übersicht
 
   /* ---------- Baum vorbereiten: Slugs, Pfade, Eltern ---------- */
   const slugify = (s) => s.toLowerCase().replace(/­/g, "")
@@ -125,10 +131,21 @@
     let html = "";
     if (node) {
       html += `<button class="back anim" style="--i:${i++}" type="button">${ARROW}<span>zurück</span></button>`;
-      html += `<h2 class="anim${node.ph ? " ph" : ""}" style="--i:${i++}"><a href="#${node.path}">${label(node)}</a></h2>`;
+      html += JOINED
+        ? `<h2 class="anim${node.ph ? " ph" : ""}" style="--i:${i++}">${label(node)}</h2>`
+        : `<h2 class="anim${node.ph ? " ph" : ""}" style="--i:${i++}"><a href="#${node.path}">${label(node)}</a></h2>`;
     }
     html += "<ul>";
+    if (JOINED && node) {
+      html += `<li class="row anim" style="--i:${i++}"><a class="row__link" href="#${node.path}"><span>Übersicht</span></a></li>`;
+    }
     items.forEach((it, k) => {
+      if (JOINED && it.children) {
+        html += `<li class="row anim${it.ph ? " ph" : ""}" style="--i:${i++}">`
+          + `<button class="row__open" type="button" data-k="${k}" aria-label="Untermenü ${esc(it.title)} öffnen"><span>${label(it)}</span>${CHEVRON}</button>`
+          + "</li>";
+        return;
+      }
       html += `<li class="row anim${it.ph ? " ph" : ""}" style="--i:${i++}">`
         + `<a class="row__link" href="#${it.path}"><span>${label(it)}</span></a>`
         + (it.children
@@ -140,7 +157,7 @@
     level.innerHTML = html;
 
     level.querySelector(".back")?.addEventListener("click", () => { stack.pop(); renderLevel("back"); });
-    level.querySelectorAll(".row__expand").forEach((b) => b.addEventListener("click", () => {
+    level.querySelectorAll(".row__expand, .row__open").forEach((b) => b.addEventListener("click", () => {
       stack.push(items[+b.dataset.k]);
       renderLevel("forward");
     }));

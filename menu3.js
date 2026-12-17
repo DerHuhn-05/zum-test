@@ -59,6 +59,13 @@
     if (dh > Math.PI) dh -= 2 * Math.PI; else if (dh < -Math.PI) dh += 2 * Math.PI; // kürzerer Farbton-Weg
     return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + dh * t];
   };
+  // direkte Mischung (oklab) für Verläufe, die nur zwischen den zwei Farben liegen sollen
+  const mixLab = (a, b, t) => {
+    const ab = (c) => [c[0], c[1] * Math.cos(c[2]), c[1] * Math.sin(c[2])];
+    const [x, y] = [ab(a), ab(b)];
+    const L = x[0] + (y[0] - x[0]) * t, A = x[1] + (y[1] - x[1]) * t, B = x[2] + (y[2] - x[2]) * t;
+    return [L, Math.hypot(A, B), Math.atan2(B, A)];
+  };
   const contrast = (y1, y2) => (Math.max(y1, y2) + 0.05) / (Math.min(y1, y2) + 0.05);
 
   const pickColors = () => {
@@ -77,7 +84,7 @@
         let minW = Infinity, minB = Infinity;
         for (let k = 0; k <= 24; k++) {
           const t = Math.min(1, Math.max(0, t0 + ((t1 - t0) * k) / 24));
-          const y = luminanceOf(mix(c1, c2, t));
+          const y = luminanceOf((panel.classList.contains("panel--mix") ? mixLab : mix)(c1, c2, t));
           minW = Math.min(minW, contrast(1, y)); minB = Math.min(minB, contrast(0, y));
         }
         panel.style.setProperty("--" + name, minB > minW ? "#000" : "#fff");

@@ -78,6 +78,8 @@
   color: var(--fg, #fff);
   transition: opacity .35s var(--ease);
 }
+/* 01: nur die zwei Farben mischen sich direkt (Pink → Grün), ohne Umweg über andere Farbtöne */
+.panel--mix .panel__strip { background: linear-gradient(to bottom in oklab, var(--c1), var(--c2)); }
 .panel.is-active .panel__strip { opacity: 0; pointer-events: none; transition-delay: .1s; }
 .panel:not(.is-active) .panel__media,
 .panel:not(.is-active) .panel__card { visibility: hidden; transition: visibility 0s .4s; }

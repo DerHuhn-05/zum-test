@@ -115,3 +115,6 @@
   .m2__cols { position: static; flex-direction: column; gap: 32px; padding: 150px 24px 120px 56px; }
   .m2 .col { width: min(479px, 100%); }
 }
+
+/* Ebene 2: der geöffnete Punkt (Überschrift der Ebene 3) ist fett */
+.m2 .col--1 .row.is-active { font-weight: 700; }

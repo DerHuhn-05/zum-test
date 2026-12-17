@@ -53,3 +53,9 @@
     timer = setTimeout(() => root.classList.remove("hdr-anim"), 800);
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
 })();
+
+// Hero-Video: bei „Bewegung reduzieren“ (Systemeinstellung) angehalten auf dem ersten Bild
+(() => {
+  const v = document.querySelector("video.hero__img");
+  if (v && matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+})();

@@ -162,6 +162,26 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .meta .icon:first-of-type { margin-left: 8px; }
 .meta svg { width: 22px; height: 23px; overflow: visible; fill: none; stroke: #fff; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; } /* Icons im 42×44-Raster */
 
+/* Kompakter Header beim Scrollen (wie z. B. giz.de): mit dem Scroll-Fortschritt --p (0 → 1)
+   wird der Balken von 150 auf 90 px flacher, Logo und Burger etwas kleiner,
+   Burger, Logo und Meta-Navigation sitzen dann vertikal mittig, der Seitenabstand wird schmaler. */
+@media (min-width: 641px) {
+  .header {
+    height: calc(var(--header-h) - 60px * var(--p, 0));
+    padding: 0 calc(70px - 22px * var(--p, 0)) 0 calc(52px - 12px * var(--p, 0));
+  }
+  .menu-toggle {
+    margin-top: calc(60px - 35px * var(--p, 0));
+    transform: scale(calc(1 - .2 * var(--p, 0)));
+  }
+  .logo {
+    margin-top: calc(34px - 16px * var(--p, 0));
+    margin-left: calc(34px - 8px * var(--p, 0));
+    transform: scale(calc(1 - .28 * var(--p, 0))); transform-origin: 0 0;
+  }
+  .meta { margin-top: calc(62px - 29px * var(--p, 0)); }
+}
+
 /* ---------- Menü: Slide-in von links ---------- */
 .menu {
   position: fixed; inset: 0; z-index: 10;

@@ -25,6 +25,12 @@
   })(MENU, null);
   const ancestors = (n) => { const a = []; while (n) { a.unshift(n); n = n.parent; } return a; };
 
+  /* ---------- Servicenavigation (Header-Links) → eigene Platzhalterseiten ---------- */
+  [["digital", "Digital"], ["shop", "Shop"], ["newsletter", "Newsletter"], ["presse", "Presse"],
+   ["leichte-sprache", "Leichte Sprache"], ["gebaerdensprache", "Gebärdensprache"],
+   ["sprache", "Sprache wählen"], ["suche", "Suche"]]
+    .forEach(([slug, title]) => byPath.set("/" + slug, { label: title, title, path: "/" + slug, parent: null }));
+
   /* ---------- DOM ---------- */
   const root = document.documentElement;
   const toggle = document.querySelector(".menu-toggle");
@@ -143,6 +149,9 @@
       </div>`;
     window.scrollTo(0, 0);
   }
+
+  // Links der Servicenavigation im Header schließen ein offenes Menü
+  document.addEventListener("click", (e) => { if (e.target.closest(".meta a")) close(false); });
 
   window.addEventListener("hashchange", renderPage);
   renderPage();

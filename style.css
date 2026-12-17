@@ -14,6 +14,8 @@
 }
 
 html, body { margin: 0; }
+/* Unterstreichungen durchgehend, auch unter g, p, j (nicht an Unterlängen unterbrechen) */
+html { text-decoration-skip-ink: none; }
 
 body {
   background: #000;

@@ -13,6 +13,9 @@
 .level--2 li + li,
 .level--3 li + li { margin-top: 24px; } /* mehr Luft zwischen den Unterpunkten, lange Listen passen noch auf den Bildschirm */
 
+/* Ebene 2: Punkte mit einer Ebene 3 darunter sind fett */
+.level--2 .row__open { font-weight: 800; }
+
 .level--1 ul { margin-top: 62px; }
 .level--1 li + li { margin-top: 26px; }
 .level--1 .row { font-size: 44px; line-height: 50px; font-weight: 700; }

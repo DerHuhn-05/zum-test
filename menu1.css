@@ -29,3 +29,6 @@
 .hdr-anim .header::before { transition: opacity var(--fade) var(--ease-fade); }
 .hdr-anim:not(.is-open) .header--light { transition: opacity var(--close) var(--ease-fade-rev); }
 .hdr-anim:not(.is-open) .header::before { transition: opacity var(--close) var(--ease-fade-rev); }
+
+/* Bildcollage ist vorerst ausgeblendet (Markup bleibt in menu-1.html erhalten) */
+.collage[hidden] { display: none; }

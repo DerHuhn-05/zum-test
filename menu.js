@@ -3,15 +3,15 @@
      Menüstruktur
      - Einträge aus dem Entwurf: normale Schrift
      - Struktur in menu-data.js (keine ausgedachten Platzhalter mehr)
-     - Menü 3: Klick auf den Text → Seite des Eintrags, Klick auf Fläche/Pfeil → Untermenü
-     - Menü 1: Text und Pfeil zusammen → Untermenü; jede Unterebene hat eine „Übersicht“
+     - Menü 1 und 3: Text und Pfeil zusammen → Untermenü; jede Unterebene beginnt mit „Übersicht“,
+       die Überschrift einer Unterebene ist nur Text
      ------------------------------------------------------------------ */
   const MENU = window.zkmMenu(); // Struktur aus menu-data.js (gemeinsam für alle drei Menüs)
 
-  /* Menü 1: Text und Pfeil sind ein gemeinsames Klickziel (öffnet die Unterpunkte),
+  /* Menü 1 und 3: Text und Pfeil sind ein gemeinsames Klickziel (öffnet die Unterpunkte),
      die Überschrift einer Unterebene ist nur Text, und jede Unterebene beginnt mit
-     „Übersicht“ (Link zur Seite des Oberpunkts, ohne Pfeil). Menü 3 bleibt wie bisher. */
-  const JOINED = document.documentElement.dataset.menu === "1";
+     „Übersicht“ (Link zur Seite des Oberpunkts, ohne Pfeil). */
+  const JOINED = ["1", "3"].includes(document.documentElement.dataset.menu);
 
   /* ---------- Baum vorbereiten: Slugs, Pfade, Eltern ---------- */
   const slugify = (s) => s.toLowerCase().replace(/­/g, "")

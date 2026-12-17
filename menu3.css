@@ -11,15 +11,15 @@
 .level--2 h2 { font-size: 44px; line-height: 50px; font-weight: 700; }
 .level--3 h2 { font-size: 26px; line-height: 36px; font-weight: 600; }
 .level--2 li + li,
-.level--3 li + li { margin-top: 18px; } /* kompakter für lange Listen */
+.level--3 li + li { margin-top: 24px; } /* mehr Luft zwischen den Unterpunkten, lange Listen passen noch auf den Bildschirm */
 
 .level--1 ul { margin-top: 62px; }
 .level--1 li + li { margin-top: 26px; }
 .level--1 .row { font-size: 44px; line-height: 50px; font-weight: 700; }
 .level--1 .row__link { max-width: none; }
 
-.back { left: 56px; top: 24px; }
-.level--2 h2 { margin-top: 56px; margin-bottom: 28px; }
+.back { left: 56px; top: 12px; }
+.level--2 h2 { margin-top: 50px; margin-bottom: 28px; }
 .level--3 h2 { margin-top: 60px; margin-bottom: 28px; }
 
 /* ---------- Akkordeon ---------- */
